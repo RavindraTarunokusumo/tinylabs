@@ -1,0 +1,39 @@
+.rep{padding-bottom:18px}
+.rep .rpStatus{font-size:14px;font-weight:700;color:#574099;margin-bottom:12px}
+.rpPicker{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding-bottom:30px}
+.rpPicker button{display:flex;flex-direction:column;justify-content:flex-start;gap:12px;border:2px solid transparent;border-radius:14px;padding:5px 5px 10px;font-size:15px;line-height:1.28}
+.rpPicker button[aria-pressed=true]{border-color:#252423}
+.rpPicker button:hover{background:#f6f5f2}
+.rpPicker button span{width:100%;height:100px;border-radius:8px;display:grid;place-items:center;overflow:hidden;background:var(--tint)}
+.rpPicker button svg{height:94px;width:100%;max-width:145px}
+.rep h2{font-size:clamp(24px,3vw,32px);max-width:740px;letter-spacing:-.03em}
+.rep h3{margin-top:24px;font-size:21px}
+.rep p,.rep li{line-height:1.6;color:#484845;margin:10px 0 20px;max-width:760px}
+.rep strong,.rep b{color:#191918}
+.rpNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:23px;border-radius:16px;margin:24px 0 28px}
+.rpNumbers b{font-size:clamp(24px,3vw,34px);display:block;letter-spacing:-.04em}
+.rpNumbers span{display:block;font-size:15px;margin-top:3px}
+.rep details{border-top:1px solid var(--line)}
+.rep details:last-child{border-bottom:1px solid var(--line);margin-bottom:36px}
+.rep summary{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:700;cursor:pointer;gap:15px;padding:20px 0}
+.rep summary::-webkit-details-marker{display:none}
+.rep details[open] svg{transform:rotate(180deg)}
+.rep table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;max-width:680px;margin-bottom:18px}
+.rep :is(th,td){text-align:right;padding:10px 0;border-bottom:1px solid var(--line)}
+.rep th:first-child{text-align:left}
+.rep ol{padding-left:22px}
+.rep li{padding-left:6px;margin-bottom:13px}
+.rep .rpDownload{display:inline-flex;align-items:center;gap:10px;border-radius:10px;background:#1a1918;color:white;padding:13px 18px;font-weight:650;margin-top:14px;text-decoration:none}
+.rep .rpSmall{font-size:14px;color:#625f5a}
+@media(max-width:680px){
+.rpPicker{grid-template-columns:repeat(2,1fr);gap:6px;padding-bottom:20px}
+.rpPicker button{flex-direction:row;text-align:left;padding:4px;gap:7px;font-size:14px;border:1px solid #e3e3e1;border-radius:9px}
+.rpPicker button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #252423}
+.rpPicker button span{width:40px;height:40px;flex-shrink:0;border-radius:6px}
+.rpPicker button svg{height:38px;width:44px}
+.rpNumbers{padding:16px 12px;gap:9px}
+.rpNumbers span{font-size:14px}
+.rep table{font-size:14px}
+.rep summary svg{flex-shrink:0}
+}
+@media(max-width:365px){.rep table{font-size:13px}.rpPicker button span{width:28px}.rpNumbers b{font-size:21px}}

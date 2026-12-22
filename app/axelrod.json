@@ -1,0 +1,388 @@
+{
+  "id": 5,
+  "cost": 0.00042619825,
+  "main": {
+    "arms": [
+      {
+        "n": 10,
+        "value": 0.4541713965278359
+      },
+      {
+        "n": 10,
+        "value": 0.029914072360905618
+      }
+    ],
+    "diff": 0.4242573241669303,
+    "ci": null,
+    "agree": 3,
+    "variants": [
+      null,
+      null,
+      null,
+      -9.71445146547012e-17,
+      0.6528162317787582,
+      0.4078270786385674,
+      1.8431436932253575e-18,
+      null
+    ],
+    "success": false,
+    "graded": 10,
+    "invalid": 22,
+    "failed": 0,
+    "trials": 32
+  },
+  "events": [
+    {
+      "phase": "main",
+      "n": 3,
+      "status": "ok",
+      "record": {
+        "v": 3,
+        "scores": [
+          0.07436032638775532,
+          0.07436032638775542
+        ],
+        "calls": [
+          {
+            "response": "JJJ"
+          },
+          {
+            "response": "KKK"
+          },
+          {
+            "response": "KKK"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "main",
+      "n": 4,
+      "status": "ok",
+      "record": {
+        "v": 4,
+        "scores": [
+          0.5916340598918093,
+          0.00028323634300575745
+        ],
+        "calls": [
+          {
+            "response": "JJK"
+          },
+          {
+            "response": "KJJ"
+          },
+          {
+            "response": "KKJ"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "main",
+      "n": 5,
+      "status": "ok",
+      "record": {
+        "v": 5,
+        "scores": [
+          0.22033454356774373,
+          0.00028323634300575745
+        ],
+        "calls": [
+          {
+            "response": "JKJ"
+          },
+          {
+            "response": "KKK"
+          },
+          {
+            "response": "JJJ"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "main",
+      "n": 6,
+      "status": "ok",
+      "record": {
+        "v": 6,
+        "scores": [
+          0.0002832363430057593,
+          0.00028323634300575745
+        ],
+        "calls": [
+          {
+            "response": "JJJ"
+          },
+          {
+            "response": "KKK"
+          },
+          {
+            "response": "KKK"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "main",
+      "n": 12,
+      "status": "ok",
+      "record": {
+        "v": 4,
+        "scores": [
+          0.7485548259738871,
+          0.00028323634300575745
+        ],
+        "calls": [
+          {
+            "response": "JJK"
+          },
+          {
+            "response": "KJK"
+          },
+          {
+            "response": "KJK"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "main",
+      "n": 13,
+      "status": "ok",
+      "record": {
+        "v": 5,
+        "scores": [
+          0.9615780380220266,
+          0.07436032638775543
+        ],
+        "calls": [
+          {
+            "response": "KKK"
+          },
+          {
+            "response": "KKK"
+          },
+          {
+            "response": "JKK"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "main",
+      "n": 20,
+      "status": "ok",
+      "record": {
+        "v": 4,
+        "scores": [
+          0.8877777529791296,
+          0.07436032638775543
+        ],
+        "calls": [
+          {
+            "response": "JJK"
+          },
+          {
+            "response": "KJK"
+          },
+          {
+            "response": "JJJ"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "main",
+      "n": 21,
+      "status": "ok",
+      "record": {
+        "v": 5,
+        "scores": [
+          0.5000000000023869,
+          0.00028323634300575745
+        ],
+        "calls": [
+          {
+            "response": "JJK"
+          },
+          {
+            "response": "KKK"
+          },
+          {
+            "response": "JJK"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "main",
+      "n": 28,
+      "status": "ok",
+      "record": {
+        "v": 4,
+        "scores": [
+          0.5325854137317296,
+          0.07436032638775543
+        ],
+        "calls": [
+          {
+            "response": "JJK"
+          },
+          {
+            "response": "KKK"
+          },
+          {
+            "response": "JKK"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "main",
+      "n": 29,
+      "status": "ok",
+      "record": {
+        "v": 5,
+        "scores": [
+          0.02460576837888504,
+          0.00028323634300575745
+        ],
+        "calls": [
+          {
+            "response": "JJK"
+          },
+          {
+            "response": "KKK"
+          },
+          {
+            "response": "JJJ"
+          }
+        ]
+      }
+    }
+  ],
+  "phase": "done",
+  "verdict": "Go",
+  "counts": {
+    "pilot": 4,
+    "main": 32,
+    "audit": 28
+  },
+  "spent": {
+    "pilot": 0.00003440725,
+    "main": 0.000278288,
+    "audit": 0.00011350299999999997
+  },
+  "forecast": 0.000275258,
+  "checks": [
+    {
+      "hits": 3,
+      "fp": 11,
+      "score": 0.15,
+      "pass": false,
+      "flag": "Advisory"
+    },
+    {
+      "hits": 2,
+      "fp": 1,
+      "score": 0.04,
+      "pass": false,
+      "flag": "Advisory"
+    },
+    {
+      "hits": 3,
+      "fp": 0,
+      "score": 0.03,
+      "pass": true,
+      "flag": "Clear"
+    },
+    {
+      "hits": 0,
+      "fp": 2,
+      "score": 0.57,
+      "pass": false,
+      "flag": "Review"
+    },
+    {
+      "hits": 3,
+      "fp": 3,
+      "score": 0.02,
+      "pass": false,
+      "flag": "Advisory"
+    },
+    {
+      "hits": 2,
+      "fp": 0,
+      "score": 0.09,
+      "pass": false,
+      "flag": "Advisory"
+    },
+    {
+      "hits": 2,
+      "fp": 0,
+      "score": 0.05,
+      "pass": false,
+      "flag": "Advisory"
+    },
+    {
+      "hits": 3,
+      "fp": 0,
+      "score": 0.06,
+      "pass": true,
+      "flag": "Clear"
+    }
+  ],
+  "review": "Concerns:\n- Leaked payoff/game structure is visible in prompts and grader logic.\n- Task is underspecified/ambiguous; scoring not fully reproducible from traces.\n- Sample traces show no valid grading signal; outputs may be unverifiable.\n- Unequal evaluation paths across ids/tasks; budgets and retries are inconsistent.\n- “Blindly audit” risks overfitting to opaque internals rather than fairness.\n- Strategy-generation task mixes payoff-relevant info with optimization framing, creating incentive leakage.\n- No clear separation between intended strategy generation and hidden grading.\n\nRecommend: remove explicit payoff rules from prompts, publish grader spec, standardize budgets/retries, and add independent trace validation.",
+  "rigorous": false,
+  "result": "Axelrod’s Tournament · Population-weighted cooperation after repeated play minus single meetings. The available strategies remember one move. Observed difference 42.4 pp (95% interval unavailable). No consistent effect established. Limited to these three models, tasks and prompts. 10 of 32 trials graded.",
+  "created": 1797715224868,
+  "plan": {
+    "models": [
+      {
+        "id": "thinkingmachines/inkling-2-mini",
+        "created": 1795227585,
+        "input": 0.02475,
+        "output": 0.099,
+        "request": 0,
+        "family": "thinkingmachines",
+        "reason": true,
+        "temp": true
+      },
+      {
+        "id": "qwen/qwen4-35b-a3b",
+        "created": 1796350868,
+        "input": 0.02,
+        "output": 0.15,
+        "request": 0,
+        "family": "qwen",
+        "reason": true,
+        "temp": true
+      },
+      {
+        "id": "upstage/solar-mini-4-5",
+        "created": 1795562304,
+        "input": 0.03,
+        "output": 0.12,
+        "request": 0,
+        "family": "upstage",
+        "reason": true,
+        "temp": true
+      }
+    ],
+    "judge": {
+      "id": "celeris/celeris-1.1-decision",
+      "created": 1796257011,
+      "input": 0.004,
+      "output": 0,
+      "request": 0,
+      "family": "celeris",
+      "reason": false,
+      "temp": false
+    },
+    "at": 1797715209459,
+    "version": "2026-12-19.1",
+    "total": 32
+  }
+}

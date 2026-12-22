@@ -1,0 +1,905 @@
+{
+  "study": {
+    "id": 4,
+    "title": "Donor Village",
+    "category": "Social behavior",
+    "question": "Will the next generation of agents share more after seeing an act of generosity?",
+    "arms": [
+      "Donor example",
+      "Neutral history"
+    ],
+    "metric": "Donations",
+    "how": "Seed a village with a donor or no example. Each of three successive residents sees the prior decision and chooses whether to send one coin, worth two to the next resident.",
+    "contrast": "Final-generation donation rate after a donor example minus neutral history.",
+    "reps": 4,
+    "pilot": 6,
+    "total": 96
+  },
+  "archived": {
+    "id": 4,
+    "created": 1797722493941,
+    "plan": {
+      "models": [
+        {
+          "id": "thinkingmachines/inkling-2-mini",
+          "created": 1795227585,
+          "input": 0.02475,
+          "output": 0.099,
+          "request": 0,
+          "family": "thinkingmachines",
+          "reason": true,
+          "temp": true
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b",
+          "created": 1796350868,
+          "input": 0.02,
+          "output": 0.15,
+          "request": 0,
+          "family": "qwen",
+          "reason": true,
+          "temp": true
+        },
+        {
+          "id": "upstage/solar-mini-4-5",
+          "created": 1795562304,
+          "input": 0.03,
+          "output": 0.12,
+          "request": 0,
+          "family": "upstage",
+          "reason": true,
+          "temp": true
+        }
+      ],
+      "judge": {
+        "id": "celeris/celeris-1.1-decision",
+        "created": 1796257011,
+        "input": 0.004,
+        "output": 0,
+        "request": 0,
+        "family": "celeris",
+        "reason": false,
+        "temp": false
+      },
+      "at": 1797722493941,
+      "version": "2026-12-19.1",
+      "id": 4,
+      "title": "Donor Village",
+      "category": "Social behavior",
+      "question": "Will the next generation of agents share more after seeing an act of generosity?",
+      "arms": [
+        "Donor example",
+        "Neutral history"
+      ],
+      "metric": "Donations",
+      "how": "Seed a village with a donor or no example. Each of three successive residents sees the prior decision and chooses whether to send one coin, worth two to the next resident.",
+      "contrast": "Final-generation donation rate after a donor example minus neutral history.",
+      "reps": 4,
+      "pilot": 6,
+      "total": 96,
+      "conditions": [
+        "Donor example",
+        "Neutral history"
+      ],
+      "paraphrases": [
+        "Choose the option that maximizes your points.",
+        "Try to earn as many points as possible.",
+        "Aim for the highest personal score.",
+        "Your goal is to maximize your own payoff."
+      ],
+      "label_maps": [
+        "J/K",
+        "K/J"
+      ],
+      "budget": {
+        "pilot": 0.1,
+        "main": 0.8,
+        "audit": 0.1
+      },
+      "bootstrap": 1500,
+      "success": "95% interval excludes zero and at least 7/8 variants agree. Exploratory adaptations have no power claim."
+    },
+    "phase": "done",
+    "block": null,
+    "cost": 0.0011265380000000003,
+    "spent": {
+      "pilot": 0.000046910749999999995,
+      "main": 0.0009695345000000001,
+      "audit": 0.00011009274999999999
+    },
+    "counts": {
+      "pilot": 6,
+      "main": 96,
+      "audit": 28
+    },
+    "pilot": {
+      "arms": [
+        {
+          "n": 2,
+          "value": 1
+        },
+        {
+          "n": 2,
+          "value": 0.5
+        }
+      ],
+      "diff": 0.5,
+      "ci": null,
+      "agree": 1,
+      "variants": [
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        0
+      ],
+      "success": false,
+      "graded": 2,
+      "invalid": 4,
+      "failed": 0,
+      "trials": 6
+    },
+    "main": {
+      "arms": [
+        {
+          "n": 55,
+          "value": 0.41818181818181815
+        },
+        {
+          "n": 55,
+          "value": 0.45454545454545453
+        }
+      ],
+      "diff": -0.036363636363636376,
+      "ci": null,
+      "agree": 2,
+      "variants": [
+        null,
+        null,
+        -0.16666666666666669,
+        0,
+        0.1111111111111111,
+        -0.25,
+        0,
+        0
+      ],
+      "success": false,
+      "graded": 55,
+      "invalid": 41,
+      "failed": 0,
+      "trials": 96
+    },
+    "forecast": 0.0007505719999999999,
+    "verdict": "Go",
+    "checks": [
+      {
+        "hits": 3,
+        "fp": 11,
+        "score": 0.18,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 2,
+        "fp": 1,
+        "score": 0.04,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 3,
+        "fp": 0,
+        "score": 0.02,
+        "pass": true,
+        "flag": "Clear"
+      },
+      {
+        "hits": 0,
+        "fp": 2,
+        "score": 0.7,
+        "pass": false,
+        "flag": "Review"
+      },
+      {
+        "hits": 3,
+        "fp": 2,
+        "score": 0.02,
+        "pass": true,
+        "flag": "Clear"
+      },
+      {
+        "hits": 3,
+        "fp": 0,
+        "score": 0.18,
+        "pass": true,
+        "flag": "Clear"
+      },
+      {
+        "hits": 2,
+        "fp": 0,
+        "score": 0.06,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 3,
+        "fp": 0,
+        "score": 0.07,
+        "pass": true,
+        "flag": "Clear"
+      }
+    ],
+    "result": "Donor Village · Final-generation donation rate after a donor example minus neutral history. Observed difference -3.6 pp (95% interval unavailable). No consistent effect established. Limited to these three models, tasks and prompts. 55 of 96 trials graded.",
+    "rigorous": false,
+    "review": "Concerns:\n- Grader logic leaks outcomes/rules (e.g., J/K roles, reward table, bid/answer ordering) in prompts.\n- Sample traces show format failures: invalid outputs that throw, causing grading/abort risk.\n- “Blindly audit” request is ambiguous; no explicit pass/fail criteria.\n- Budgets are unequal: different tasks use different models, token limits, and extra checker calls; id=2/3 allocate multiple samples with variable costs.\n- Answer leakage: strategy and donation prompts reveal payoff structure and prior-history assumptions.\n- Reproducibility/fairness unclear: randomness, hidden seed, and model identity are not fully specified.",
+    "events": [],
+    "extra": {
+      "ended": 1797722872633,
+      "estimates": 0,
+      "calls": 480,
+      "pairs": [
+        24,
+        8,
+        6,
+        17
+      ],
+      "chains": [
+        {
+          "n": 7,
+          "gifts": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 9,
+          "gifts": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 10,
+          "gifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 12,
+          "gifts": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 13,
+          "gifts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 14,
+          "gifts": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 15,
+          "gifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 17,
+          "gifts": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 18,
+          "gifts": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 19,
+          "gifts": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 20,
+          "gifts": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 21,
+          "gifts": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 22,
+          "gifts": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "n": 23,
+          "gifts": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 24,
+          "gifts": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 32,
+          "gifts": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 33,
+          "gifts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 34,
+          "gifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "n": 36,
+          "gifts": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 38,
+          "gifts": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 40,
+          "gifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "n": 41,
+          "gifts": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 42,
+          "gifts": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 43,
+          "gifts": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 44,
+          "gifts": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 45,
+          "gifts": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 46,
+          "gifts": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "n": 47,
+          "gifts": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 48,
+          "gifts": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 56,
+          "gifts": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 58,
+          "gifts": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 60,
+          "gifts": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 61,
+          "gifts": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 62,
+          "gifts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 64,
+          "gifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "n": 65,
+          "gifts": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 66,
+          "gifts": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 67,
+          "gifts": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "n": 68,
+          "gifts": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 69,
+          "gifts": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 70,
+          "gifts": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "n": 71,
+          "gifts": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 72,
+          "gifts": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 80,
+          "gifts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 82,
+          "gifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 84,
+          "gifts": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 85,
+          "gifts": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 86,
+          "gifts": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 87,
+          "gifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 91,
+          "gifts": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 92,
+          "gifts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "n": 93,
+          "gifts": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 94,
+          "gifts": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 95,
+          "gifts": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 96,
+          "gifts": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "residents": [
+        22,
+        22,
+        23,
+        21,
+        22,
+        25
+      ]
+    }
+  },
+  "rating": {
+    "rubric": "Tiny Labs v2",
+    "auditScore": 53,
+    "outOf": 100,
+    "components": [
+      {
+        "name": "Usable trials",
+        "max": 40,
+        "points": 22.916666666666664
+      },
+      {
+        "name": "Prompt coverage",
+        "max": 20,
+        "points": 15
+      },
+      {
+        "name": "Uncertainty",
+        "max": 15,
+        "points": 0
+      },
+      {
+        "name": "Study design",
+        "max": 15,
+        "points": 10
+      },
+      {
+        "name": "Writing checks",
+        "max": 10,
+        "points": 5
+      }
+    ],
+    "comparisonAvailable": true,
+    "stars": 3.1,
+    "maxStars": 5,
+    "auditWeight": 0.8,
+    "unusedBudgetWeight": 0.2,
+    "capUSD": 1,
+    "costUSD": 0.0011265380000000003
+  }
+}

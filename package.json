@@ -1,0 +1,1 @@
+{"name":"tinylabs","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"build":"node scripts/build-pages.mjs","test":"node scripts/test-publication.mjs && node scripts/test-quality.mjs && node scripts/test-findings.mjs && node experiments/test.mjs"}}

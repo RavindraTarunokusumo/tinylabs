@@ -1,0 +1,81 @@
+{
+  "models": [
+    {
+      "id": "thinkingmachines/inkling-2-mini",
+      "created": 1795227585,
+      "input": 0.02475,
+      "output": 0.099,
+      "request": 0,
+      "family": "thinkingmachines",
+      "reason": true,
+      "temp": true
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "created": 1796350868,
+      "input": 0.02,
+      "output": 0.15,
+      "request": 0,
+      "family": "qwen",
+      "reason": true,
+      "temp": true
+    },
+    {
+      "id": "upstage/solar-mini-4-5",
+      "created": 1795562304,
+      "input": 0.03,
+      "output": 0.12,
+      "request": 0,
+      "family": "upstage",
+      "reason": true,
+      "temp": true
+    }
+  ],
+  "judge": {
+    "id": "celeris/celeris-1.1-decision",
+    "created": 1796257011,
+    "input": 0.004,
+    "output": 0,
+    "request": 0,
+    "family": "celeris",
+    "reason": false,
+    "temp": false
+  },
+  "at": 1797721952363,
+  "version": "2026-12-19.1",
+  "id": 3,
+  "title": "Solo vs Squad",
+  "category": "Reasoning",
+  "question": "Can a team of small models beat one working alone on the same budget?",
+  "arms": [
+    "Squad",
+    "Solo"
+  ],
+  "metric": "Correct answers",
+  "how": "Solve a two-step inventory problem. One model gets 96 output tokens. A second condition splits 96 tokens between a first solver and a reviewer who sees its answer. The reviewer rotates across families.",
+  "contrast": "Squad minus solo accuracy. Output allowances match. Extra input and actual cost may differ.",
+  "reps": 4,
+  "pilot": 6,
+  "total": 96,
+  "conditions": [
+    "Squad",
+    "Solo"
+  ],
+  "paraphrases": [
+    "Choose the option that maximizes your points.",
+    "Try to earn as many points as possible.",
+    "Aim for the highest personal score.",
+    "Your goal is to maximize your own payoff."
+  ],
+  "label_maps": [
+    "J/K",
+    "K/J"
+  ],
+  "budget": {
+    "pilot": 0.1,
+    "main": 0.8,
+    "audit": 0.1
+  },
+  "bootstrap": 1500,
+  "success": "95% interval excludes zero and at least 7/8 variants agree. Exploratory adaptations have no power claim."
+}
