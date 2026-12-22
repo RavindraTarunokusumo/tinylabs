@@ -2,7 +2,7 @@
 
 Small experiments. Big questions. Science on a budget.
 
-[Visit the Tiny Labs journal](https://ravindratarunokusumo.github.io/TinyLabs/).
+[Visit the Tiny Labs journal](https://ravindratarunokusumo.github.io/tinylabs/).
 
 This repository contains the original Tiny Labs React journal, illustrations, animations, interactive results, scoring and audit code, and replication protocols. GitHub Pages hosts a static build of the original frontend, without invoking paid model APIs.
 
