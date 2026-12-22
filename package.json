@@ -1,1 +1,21 @@
-{"name":"tinylabs","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"build":"node scripts/build-pages.mjs","test":"node scripts/test-publication.mjs && node scripts/test-quality.mjs && node scripts/test-findings.mjs && node experiments/test.mjs"}}
+{
+  "name": "tinylabs",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/test-publication.mjs && node scripts/test-quality.mjs && node scripts/test-findings.mjs && node experiments/test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.2",
+    "vite": "8.0.13"
+  }
+}

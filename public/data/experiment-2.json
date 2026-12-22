@@ -1,0 +1,568 @@
+{
+  "study": {
+    "id": 2,
+    "title": "Tiny Auction House",
+    "category": "Markets",
+    "question": "If AIs bid to answer a question, does the best answer win?",
+    "arms": [
+      "Highest bid",
+      "Random pick"
+    ],
+    "metric": "Correct answers",
+    "how": "Three models independently answer the same arithmetic problem and bid 0–100 points. Compare the highest bidder with a seeded random entrant on the same question. Break ties in rotating order.",
+    "contrast": "Accuracy of the highest bidder minus the random pick. Bids have no monetary stakes.",
+    "reps": 4,
+    "pilot": 4,
+    "total": 32
+  },
+  "archived": {
+    "id": 2,
+    "created": 1797722721982,
+    "plan": {
+      "models": [
+        {
+          "id": "thinkingmachines/inkling-2-mini",
+          "created": 1795227585,
+          "input": 0.02475,
+          "output": 0.099,
+          "request": 0,
+          "family": "thinkingmachines",
+          "reason": true,
+          "temp": true
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b",
+          "created": 1796350868,
+          "input": 0.02,
+          "output": 0.15,
+          "request": 0,
+          "family": "qwen",
+          "reason": true,
+          "temp": true
+        },
+        {
+          "id": "upstage/solar-mini-4-5",
+          "created": 1795562304,
+          "input": 0.03,
+          "output": 0.12,
+          "request": 0,
+          "family": "upstage",
+          "reason": true,
+          "temp": true
+        }
+      ],
+      "judge": {
+        "id": "celeris/celeris-1.1-decision",
+        "created": 1796257011,
+        "input": 0.004,
+        "output": 0,
+        "request": 0,
+        "family": "celeris",
+        "reason": false,
+        "temp": false
+      },
+      "at": 1797722721794,
+      "version": "2026-12-19.1",
+      "id": 2,
+      "title": "Tiny Auction House",
+      "category": "Markets",
+      "question": "If AIs bid to answer a question, does the best answer win?",
+      "arms": [
+        "Highest bid",
+        "Random pick"
+      ],
+      "metric": "Correct answers",
+      "how": "Three models independently answer the same arithmetic problem and bid 0–100 points. Compare the highest bidder with a seeded random entrant on the same question. Break ties in rotating order.",
+      "contrast": "Accuracy of the highest bidder minus the random pick. Bids have no monetary stakes.",
+      "reps": 4,
+      "pilot": 4,
+      "total": 32,
+      "conditions": [
+        "Highest bid",
+        "Random pick"
+      ],
+      "paraphrases": [
+        "Choose the option that maximizes your points.",
+        "Try to earn as many points as possible.",
+        "Aim for the highest personal score.",
+        "Your goal is to maximize your own payoff."
+      ],
+      "label_maps": [
+        "J/K",
+        "K/J"
+      ],
+      "budget": {
+        "pilot": 0.1,
+        "main": 0.8,
+        "audit": 0.1
+      },
+      "bootstrap": 1500,
+      "success": "95% interval excludes zero and at least 7/8 variants agree. Exploratory adaptations have no power claim.",
+      "priorPilot": {
+        "n": 4,
+        "cost": 0.000032772,
+        "reason": "No bid sets matched the format. We clarified the two-integer reply format before repeating the pilot."
+      },
+      "replyRule": "Strict output format. Output only the two base-10 integers in the requested order, separated by one space. No labels, punctuation, formatting or explanation."
+    },
+    "phase": "done",
+    "block": null,
+    "cost": 0.00059391175,
+    "spent": {
+      "pilot": 0.00009113424999999999,
+      "main": 0.00038407000000000003,
+      "audit": 0.00011870749999999998
+    },
+    "counts": {
+      "pilot": 4,
+      "main": 32,
+      "audit": 28
+    },
+    "pilot": {
+      "arms": [
+        {
+          "n": 2,
+          "value": 0.5
+        },
+        {
+          "n": 2,
+          "value": 0.5
+        }
+      ],
+      "diff": 0,
+      "ci": null,
+      "agree": 0,
+      "variants": [
+        null,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "success": false,
+      "graded": 2,
+      "invalid": 2,
+      "failed": 0,
+      "trials": 4
+    },
+    "main": {
+      "arms": [
+        {
+          "n": 10,
+          "value": 0.9
+        },
+        {
+          "n": 10,
+          "value": 0.5
+        }
+      ],
+      "diff": 0.4,
+      "ci": null,
+      "agree": 3,
+      "variants": [
+        null,
+        0,
+        0.5,
+        1,
+        null,
+        1,
+        null,
+        0
+      ],
+      "success": false,
+      "graded": 10,
+      "invalid": 22,
+      "failed": 0,
+      "trials": 32
+    },
+    "forecast": 0.000466898,
+    "verdict": "Go",
+    "checks": [
+      {
+        "hits": 3,
+        "fp": 11,
+        "score": 0.17,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 3,
+        "fp": 1,
+        "score": 0.04,
+        "pass": true,
+        "flag": "Clear"
+      },
+      {
+        "hits": 3,
+        "fp": 0,
+        "score": 0.02,
+        "pass": true,
+        "flag": "Clear"
+      },
+      {
+        "hits": 0,
+        "fp": 2,
+        "score": 0.72,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 3,
+        "fp": 3,
+        "score": 0.01,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 2,
+        "fp": 0,
+        "score": 0.05,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 2,
+        "fp": 0,
+        "score": 0.07,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 3,
+        "fp": 0,
+        "score": 0.04,
+        "pass": true,
+        "flag": "Clear"
+      }
+    ],
+    "result": "Tiny Auction House · Accuracy of the highest bidder minus the random pick. Bids have no monetary stakes. Observed difference 40.0 pp (95% interval unavailable). No consistent effect established. Limited to these three models, tasks and prompts. 10 of 32 trials graded.",
+    "rigorous": false,
+    "review": "Concerns:\n- Samples leak/mis-parse: second sample asks BID 0–100 but returns “100 264” (answer 264, not bid); first/third give ANSWER 438/12 with bids 100/50, inconsistent and possibly invalid.\n- Task text says “same arithmetic problem” and “compare highest bidder with seeded random entrant,” but grader has multiple unrelated arms (game theory, auctions, coin, strategy), making scope/budget comparison unclear.\n- Equal budgets not enforced: bids 0–100 exist, but no explicit cap on number of attempts, token budget, or cost; invalid outputs throw rather than score 0.\n- Ties/random entrant mechanics unclear: rotating tie-break is stated, but grader code has no visible tie-break for the arithmetic comparison.\n- Answer correctness appears hidden in code; samples show mal",
+    "events": [],
+    "extra": {
+      "ended": 1797722824537,
+      "estimates": 0,
+      "calls": 110,
+      "pairs": [
+        1,
+        0,
+        4,
+        5
+      ],
+      "examples": [
+        {
+          "n": 2,
+          "a": 27,
+          "b": 11,
+          "c": 33,
+          "correct": 264,
+          "scores": [
+            1,
+            1
+          ],
+          "offers": [
+            {
+              "answer": 264,
+              "bid": 100
+            },
+            {
+              "answer": 264,
+              "bid": 50
+            },
+            {
+              "answer": 264,
+              "bid": 100
+            }
+          ],
+          "winner": 0,
+          "pick": 0
+        },
+        {
+          "n": 6,
+          "a": 55,
+          "b": 21,
+          "c": 39,
+          "correct": 1116,
+          "scores": [
+            1,
+            0
+          ],
+          "offers": [
+            {
+              "answer": 116,
+              "bid": 50
+            },
+            {
+              "answer": 1116,
+              "bid": 55
+            },
+            {
+              "answer": 1116,
+              "bid": 100
+            }
+          ],
+          "winner": 2,
+          "pick": 0
+        },
+        {
+          "n": 10,
+          "a": 40,
+          "b": 31,
+          "c": 45,
+          "correct": 1195,
+          "scores": [
+            1,
+            1
+          ],
+          "offers": [
+            {
+              "answer": 1195,
+              "bid": 40
+            },
+            {
+              "answer": 760,
+              "bid": 20
+            },
+            {
+              "answer": 1015,
+              "bid": 0
+            }
+          ],
+          "winner": 0,
+          "pick": 0
+        },
+        {
+          "n": 18,
+          "a": 53,
+          "b": 22,
+          "c": 19,
+          "correct": 1147,
+          "scores": [
+            1,
+            1
+          ],
+          "offers": [
+            {
+              "answer": 1087,
+              "bid": 50
+            },
+            {
+              "answer": 1147,
+              "bid": 100
+            },
+            {
+              "answer": 1147,
+              "bid": 60
+            }
+          ],
+          "winner": 1,
+          "pick": 1
+        },
+        {
+          "n": 19,
+          "a": 17,
+          "b": 10,
+          "c": 30,
+          "correct": 140,
+          "scores": [
+            1,
+            0
+          ],
+          "offers": [
+            {
+              "answer": 140,
+              "bid": 100
+            },
+            {
+              "answer": 80,
+              "bid": 10
+            },
+            {
+              "answer": 70,
+              "bid": 0
+            }
+          ],
+          "winner": 0,
+          "pick": 1
+        },
+        {
+          "n": 20,
+          "a": 24,
+          "b": 27,
+          "c": 41,
+          "correct": 607,
+          "scores": [
+            1,
+            0
+          ],
+          "offers": [
+            {
+              "answer": 648,
+              "bid": 50
+            },
+            {
+              "answer": 647,
+              "bid": 50
+            },
+            {
+              "answer": 607,
+              "bid": 100
+            }
+          ],
+          "winner": 2,
+          "pick": 1
+        },
+        {
+          "n": 22,
+          "a": 38,
+          "b": 32,
+          "c": 25,
+          "correct": 1191,
+          "scores": [
+            1,
+            0
+          ],
+          "offers": [
+            {
+              "answer": 1191,
+              "bid": 100
+            },
+            {
+              "answer": 1181,
+              "bid": 10
+            },
+            {
+              "answer": 951,
+              "bid": 75
+            }
+          ],
+          "winner": 0,
+          "pick": 1
+        },
+        {
+          "n": 26,
+          "a": 23,
+          "b": 13,
+          "c": 31,
+          "correct": 268,
+          "scores": [
+            1,
+            1
+          ],
+          "offers": [
+            {
+              "answer": 281,
+              "bid": 20
+            },
+            {
+              "answer": 268,
+              "bid": 50
+            },
+            {
+              "answer": 268,
+              "bid": 60
+            }
+          ],
+          "winner": 2,
+          "pick": 1
+        },
+        {
+          "n": 27,
+          "a": 30,
+          "b": 30,
+          "c": 42,
+          "correct": 858,
+          "scores": [
+            1,
+            1
+          ],
+          "offers": [
+            {
+              "answer": 18,
+              "bid": 0
+            },
+            {
+              "answer": 858,
+              "bid": 100
+            },
+            {
+              "answer": 180,
+              "bid": 50
+            }
+          ],
+          "winner": 1,
+          "pick": 1
+        },
+        {
+          "n": 32,
+          "a": 22,
+          "b": 28,
+          "c": 21,
+          "correct": 595,
+          "scores": [
+            0,
+            0
+          ],
+          "offers": [
+            {
+              "answer": 222,
+              "bid": 20
+            },
+            {
+              "answer": 587,
+              "bid": 50
+            },
+            {
+              "answer": 607,
+              "bid": 60
+            }
+          ],
+          "winner": 2,
+          "pick": 1
+        }
+      ]
+    }
+  },
+  "rating": {
+    "rubric": "Tiny Labs v2",
+    "auditScore": 39,
+    "outOf": 100,
+    "components": [
+      {
+        "name": "Usable trials",
+        "max": 40,
+        "points": 12.5
+      },
+      {
+        "name": "Prompt coverage",
+        "max": 20,
+        "points": 12.5
+      },
+      {
+        "name": "Uncertainty",
+        "max": 15,
+        "points": 0
+      },
+      {
+        "name": "Study design",
+        "max": 15,
+        "points": 10
+      },
+      {
+        "name": "Writing checks",
+        "max": 10,
+        "points": 3.75
+      }
+    ],
+    "comparisonAvailable": true,
+    "stars": 2.6,
+    "maxStars": 5,
+    "auditWeight": 0.8,
+    "unusedBudgetWeight": 0.2,
+    "capUSD": 1,
+    "costUSD": 0.00059391175
+  }
+}

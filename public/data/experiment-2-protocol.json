@@ -1,0 +1,87 @@
+{
+  "models": [
+    {
+      "id": "thinkingmachines/inkling-2-mini",
+      "created": 1795227585,
+      "input": 0.02475,
+      "output": 0.099,
+      "request": 0,
+      "family": "thinkingmachines",
+      "reason": true,
+      "temp": true
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "created": 1796350868,
+      "input": 0.02,
+      "output": 0.15,
+      "request": 0,
+      "family": "qwen",
+      "reason": true,
+      "temp": true
+    },
+    {
+      "id": "upstage/solar-mini-4-5",
+      "created": 1795562304,
+      "input": 0.03,
+      "output": 0.12,
+      "request": 0,
+      "family": "upstage",
+      "reason": true,
+      "temp": true
+    }
+  ],
+  "judge": {
+    "id": "celeris/celeris-1.1-decision",
+    "created": 1796257011,
+    "input": 0.004,
+    "output": 0,
+    "request": 0,
+    "family": "celeris",
+    "reason": false,
+    "temp": false
+  },
+  "at": 1797722721794,
+  "version": "2026-12-19.1",
+  "id": 2,
+  "title": "Tiny Auction House",
+  "category": "Markets",
+  "question": "If AIs bid to answer a question, does the best answer win?",
+  "arms": [
+    "Highest bid",
+    "Random pick"
+  ],
+  "metric": "Correct answers",
+  "how": "Three models independently answer the same arithmetic problem and bid 0–100 points. Compare the highest bidder with a seeded random entrant on the same question. Break ties in rotating order.",
+  "contrast": "Accuracy of the highest bidder minus the random pick. Bids have no monetary stakes.",
+  "reps": 4,
+  "pilot": 4,
+  "total": 32,
+  "conditions": [
+    "Highest bid",
+    "Random pick"
+  ],
+  "paraphrases": [
+    "Choose the option that maximizes your points.",
+    "Try to earn as many points as possible.",
+    "Aim for the highest personal score.",
+    "Your goal is to maximize your own payoff."
+  ],
+  "label_maps": [
+    "J/K",
+    "K/J"
+  ],
+  "budget": {
+    "pilot": 0.1,
+    "main": 0.8,
+    "audit": 0.1
+  },
+  "bootstrap": 1500,
+  "success": "95% interval excludes zero and at least 7/8 variants agree. Exploratory adaptations have no power claim.",
+  "priorPilot": {
+    "n": 4,
+    "cost": 0.000032772,
+    "reason": "No bid sets matched the format. We clarified the two-integer reply format before repeating the pilot."
+  },
+  "replyRule": "Strict output format. Output only the two base-10 integers in the requested order, separated by one space. No labels, punctuation, formatting or explanation."
+}

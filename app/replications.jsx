@@ -28,7 +28,7 @@ export function Replications(){
  <span><Art id={p.id}/></span>{p.title}</button>)}</div>
  <div aria-live="polite" className="rpStudy">
  <h2>{s.question}</h2><p><strong>First run · {fmt(old.graded)} of {fmt(old.trials)} graded. </strong>{changes[i]}</p>
- {choice===5&&<p><strong>Pilot passed · 1,344 of 1,344 usable.</strong> All 16 combinations met the 95% cutoff. <a href="/axelrod-repeat"><u>Pilot results</u></a> · <a href="/axelrod-main"><u>Open main run and audit</u></a></p>}
+ {choice===5&&<p><strong>Pilot passed · 1,344 of 1,344 usable.</strong> All 16 combinations met the 95% cutoff. <a href="https://tiny-labs-observatory.erbon9214.chatgpt.site/axelrod-repeat"><u>Hosted pilot results</u></a> · <a href="https://tiny-labs-observatory.erbon9214.chatgpt.site/axelrod-main"><u>Open hosted main run and audit</u></a> (requires access to the private lab)</p>}
  <div className="rpNumbers" style={{background:palette[i]}}>
  <div><b>{fmt(b.main)}</b><span>{s.unit} planned</span></div><div><b>{fmt(b.perWave)}</b><span>per wave</span></div><div><b>{fmt(b.calls)}</b><span>main calls at most</span></div></div>
  <h3>What changes</h3><p>{s.change}</p><h3>What we’ll measure</h3><p>{s.measure} {s.caution}</p>
@@ -48,7 +48,7 @@ export function Replications(){
  <li><b>Repeat with new wording.</b> Resample whole comparisons 10,000 times. Both waves’ 95% intervals and the combined 99% interval must exclude zero in the same direction. At least seven of eight variants must agree.</li>
  <li><b>Account for missing answers.</b> Keep partial records and check the worst case for either side. If the direction could reverse, report the uncertainty.</li>
  <li><b>Review the write-up.</b> Test Gemini Decision 2 and Jev 1.16 against 320 fresh examples per study. Check disagreements manually and have two reviewers examine the method without seeing our prediction.</li></ol>
- <a className="rpDownload" href="/dollarlabs-replication-kit.zip" download><Download size={18}/>Download protocol and tests</a>
+ <a className="rpDownload" href={import.meta.env.BASE_URL+"dollarlabs-replication-kit.zip"} download><Download size={18}/>Download protocol and tests</a>
  <p className="rpSmall">Offline kit · Includes schedules, scoring code, simulation assumptions and test fixtures. No paid calls.</p>
  </section>
 }

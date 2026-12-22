@@ -1,0 +1,57 @@
+{
+  "1": {
+    "expected": 2083,
+    "available": 2082,
+    "files": [
+      "study-1-01.json",
+      "study-1-02.json",
+      "study-1-03.json",
+      "study-1-04.json",
+      "study-1-05.json",
+      "study-1-06.json",
+      "study-1-07.json",
+      "study-1-08.json",
+      "study-1-09.json",
+      "study-1-10.json",
+      "study-1-11.json",
+      "study-1-12.json",
+      "study-1-13.json",
+      "study-1-14.json",
+      "study-1-15.json",
+      "study-1-16.json",
+      "study-1-17.json",
+      "study-1-18.json",
+      "study-1-19.json",
+      "study-1-20.json",
+      "study-1-21.json"
+    ]
+  },
+  "2": {
+    "expected": 64,
+    "available": 38,
+    "files": [
+      "study-2-01.json"
+    ]
+  },
+  "3": {
+    "expected": 130,
+    "available": 81,
+    "files": [
+      "study-3-01.json"
+    ]
+  },
+  "4": {
+    "expected": 130,
+    "available": 54,
+    "files": [
+      "study-4-01.json"
+    ]
+  },
+  "5": {
+    "expected": 64,
+    "available": 47,
+    "files": [
+      "study-5-01.json"
+    ]
+  }
+}

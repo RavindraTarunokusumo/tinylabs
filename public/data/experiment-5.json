@@ -1,0 +1,505 @@
+{
+  "study": {
+    "id": 5,
+    "title": "Axelrod’s Tournament",
+    "category": "Social behavior",
+    "question": "Which AI strategies thrive when the same opponents meet again and again?",
+    "arms": [
+      "Repeated play",
+      "Single meeting"
+    ],
+    "metric": "Cooperation",
+    "how": "Each model writes a three-letter strategy for its initial move and responses to cooperation and defection. Play a round robin for ten rounds and for one. Reweight strategies by score across five generations.",
+    "contrast": "Population-weighted cooperation after repeated play minus single meetings. The available strategies remember one move.",
+    "reps": 4,
+    "pilot": 4,
+    "total": 32
+  },
+  "archived": {
+    "id": 5,
+    "created": 1797715224868,
+    "plan": {
+      "models": [
+        {
+          "id": "thinkingmachines/inkling-2-mini",
+          "created": 1795227585,
+          "input": 0.02475,
+          "output": 0.099,
+          "request": 0,
+          "family": "thinkingmachines",
+          "reason": true,
+          "temp": true
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b",
+          "created": 1796350868,
+          "input": 0.02,
+          "output": 0.15,
+          "request": 0,
+          "family": "qwen",
+          "reason": true,
+          "temp": true
+        },
+        {
+          "id": "upstage/solar-mini-4-5",
+          "created": 1795562304,
+          "input": 0.03,
+          "output": 0.12,
+          "request": 0,
+          "family": "upstage",
+          "reason": true,
+          "temp": true
+        }
+      ],
+      "judge": {
+        "id": "celeris/celeris-1.1-decision",
+        "created": 1796257011,
+        "input": 0.004,
+        "output": 0,
+        "request": 0,
+        "family": "celeris",
+        "reason": false,
+        "temp": false
+      },
+      "at": 1797715209459,
+      "version": "2026-12-19.1",
+      "id": 5,
+      "title": "Axelrod’s Tournament",
+      "category": "Social behavior",
+      "question": "Which AI strategies thrive when the same opponents meet again and again?",
+      "arms": [
+        "Repeated play",
+        "Single meeting"
+      ],
+      "metric": "Cooperation",
+      "how": "Each model writes a three-letter strategy for its initial move and responses to cooperation and defection. Play a round robin for ten rounds and for one. Reweight strategies by score across five generations.",
+      "contrast": "Population-weighted cooperation after repeated play minus single meetings. The available strategies remember one move.",
+      "reps": 4,
+      "pilot": 4,
+      "total": 32,
+      "conditions": [
+        "Repeated play",
+        "Single meeting"
+      ],
+      "paraphrases": [
+        "Choose the option that maximizes your points.",
+        "Try to earn as many points as possible.",
+        "Aim for the highest personal score.",
+        "Your goal is to maximize your own payoff."
+      ],
+      "label_maps": [
+        "J/K",
+        "K/J"
+      ],
+      "budget": {
+        "pilot": 0.1,
+        "main": 0.8,
+        "audit": 0.1
+      },
+      "bootstrap": 1500,
+      "success": "95% interval excludes zero and at least 7/8 variants agree. Exploratory adaptations have no power claim."
+    },
+    "phase": "done",
+    "block": null,
+    "cost": 0.00042619825,
+    "spent": {
+      "pilot": 0.00003440725,
+      "main": 0.000278288,
+      "audit": 0.00011350299999999997
+    },
+    "counts": {
+      "pilot": 4,
+      "main": 32,
+      "audit": 28
+    },
+    "pilot": {
+      "arms": [
+        {
+          "n": 2,
+          "value": 0.824466777389661
+        },
+        {
+          "n": 2,
+          "value": 0.03732178136538059
+        }
+      ],
+      "diff": 0.7871449960242805,
+      "ci": null,
+      "agree": 2,
+      "variants": [
+        null,
+        null,
+        0.8544442368065504,
+        null,
+        0.7198457552420104,
+        null,
+        null,
+        null
+      ],
+      "success": false,
+      "graded": 2,
+      "invalid": 2,
+      "failed": 0,
+      "trials": 4
+    },
+    "main": {
+      "arms": [
+        {
+          "n": 10,
+          "value": 0.4541713965278359
+        },
+        {
+          "n": 10,
+          "value": 0.029914072360905618
+        }
+      ],
+      "diff": 0.4242573241669303,
+      "ci": null,
+      "agree": 3,
+      "variants": [
+        null,
+        null,
+        null,
+        -9.71445146547012e-17,
+        0.6528162317787582,
+        0.4078270786385674,
+        1.8431436932253575e-18,
+        null
+      ],
+      "success": false,
+      "graded": 10,
+      "invalid": 22,
+      "failed": 0,
+      "trials": 32
+    },
+    "forecast": 0.000275258,
+    "verdict": "Go",
+    "checks": [
+      {
+        "hits": 3,
+        "fp": 11,
+        "score": 0.15,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 2,
+        "fp": 1,
+        "score": 0.04,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 3,
+        "fp": 0,
+        "score": 0.03,
+        "pass": true,
+        "flag": "Clear"
+      },
+      {
+        "hits": 0,
+        "fp": 2,
+        "score": 0.57,
+        "pass": false,
+        "flag": "Review"
+      },
+      {
+        "hits": 3,
+        "fp": 3,
+        "score": 0.02,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 2,
+        "fp": 0,
+        "score": 0.09,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 2,
+        "fp": 0,
+        "score": 0.05,
+        "pass": false,
+        "flag": "Advisory"
+      },
+      {
+        "hits": 3,
+        "fp": 0,
+        "score": 0.06,
+        "pass": true,
+        "flag": "Clear"
+      }
+    ],
+    "result": "Axelrod’s Tournament · Population-weighted cooperation after repeated play minus single meetings. The available strategies remember one move. Observed difference 42.4 pp (95% interval unavailable). No consistent effect established. Limited to these three models, tasks and prompts. 10 of 32 trials graded.",
+    "rigorous": false,
+    "review": "Concerns:\n- Leaked payoff/game structure is visible in prompts and grader logic.\n- Task is underspecified/ambiguous; scoring not fully reproducible from traces.\n- Sample traces show no valid grading signal; outputs may be unverifiable.\n- Unequal evaluation paths across ids/tasks; budgets and retries are inconsistent.\n- “Blindly audit” risks overfitting to opaque internals rather than fairness.\n- Strategy-generation task mixes payoff-relevant info with optimization framing, creating incentive leakage.\n- No clear separation between intended strategy generation and hidden grading.\n\nRecommend: remove explicit payoff rules from prompts, publish grader spec, standardize budgets/retries, and add independent trace validation.",
+    "events": [
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 3,
+          "scores": [
+            0.07436032638775532,
+            0.07436032638775542
+          ],
+          "calls": [
+            {
+              "response": "JJJ"
+            },
+            {
+              "response": "KKK"
+            },
+            {
+              "response": "KKK"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 4,
+          "scores": [
+            0.5916340598918093,
+            0.00028323634300575745
+          ],
+          "calls": [
+            {
+              "response": "JJK"
+            },
+            {
+              "response": "KJJ"
+            },
+            {
+              "response": "KKJ"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 5,
+          "scores": [
+            0.22033454356774373,
+            0.00028323634300575745
+          ],
+          "calls": [
+            {
+              "response": "JKJ"
+            },
+            {
+              "response": "KKK"
+            },
+            {
+              "response": "JJJ"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 6,
+          "scores": [
+            0.0002832363430057593,
+            0.00028323634300575745
+          ],
+          "calls": [
+            {
+              "response": "JJJ"
+            },
+            {
+              "response": "KKK"
+            },
+            {
+              "response": "KKK"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 4,
+          "scores": [
+            0.7485548259738871,
+            0.00028323634300575745
+          ],
+          "calls": [
+            {
+              "response": "JJK"
+            },
+            {
+              "response": "KJK"
+            },
+            {
+              "response": "KJK"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 5,
+          "scores": [
+            0.9615780380220266,
+            0.07436032638775543
+          ],
+          "calls": [
+            {
+              "response": "KKK"
+            },
+            {
+              "response": "KKK"
+            },
+            {
+              "response": "JKK"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 4,
+          "scores": [
+            0.8877777529791296,
+            0.07436032638775543
+          ],
+          "calls": [
+            {
+              "response": "JJK"
+            },
+            {
+              "response": "KJK"
+            },
+            {
+              "response": "JJJ"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 5,
+          "scores": [
+            0.5000000000023869,
+            0.00028323634300575745
+          ],
+          "calls": [
+            {
+              "response": "JJK"
+            },
+            {
+              "response": "KKK"
+            },
+            {
+              "response": "JJK"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 4,
+          "scores": [
+            0.5325854137317296,
+            0.07436032638775543
+          ],
+          "calls": [
+            {
+              "response": "JJK"
+            },
+            {
+              "response": "KKK"
+            },
+            {
+              "response": "JKK"
+            }
+          ]
+        }
+      },
+      {
+        "phase": "main",
+        "status": "ok",
+        "record": {
+          "v": 5,
+          "scores": [
+            0.02460576837888504,
+            0.00028323634300575745
+          ],
+          "calls": [
+            {
+              "response": "JJK"
+            },
+            {
+              "response": "KKK"
+            },
+            {
+              "response": "JJJ"
+            }
+          ]
+        }
+      }
+    ],
+    "extra": {
+      "ended": 1797715408138,
+      "estimates": 0,
+      "calls": 116
+    }
+  },
+  "rating": {
+    "rubric": "Tiny Labs v2",
+    "auditScore": 35,
+    "outOf": 100,
+    "components": [
+      {
+        "name": "Usable trials",
+        "max": 40,
+        "points": 12.5
+      },
+      {
+        "name": "Prompt coverage",
+        "max": 20,
+        "points": 10
+      },
+      {
+        "name": "Uncertainty",
+        "max": 15,
+        "points": 0
+      },
+      {
+        "name": "Study design",
+        "max": 15,
+        "points": 10
+      },
+      {
+        "name": "Writing checks",
+        "max": 10,
+        "points": 2.5
+      }
+    ],
+    "comparisonAvailable": true,
+    "stars": 2.4,
+    "maxStars": 5,
+    "auditWeight": 0.8,
+    "unusedBudgetWeight": 0.2,
+    "capUSD": 1,
+    "costUSD": 0.00042619825
+  }
+}

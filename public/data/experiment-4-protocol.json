@@ -1,0 +1,81 @@
+{
+  "models": [
+    {
+      "id": "thinkingmachines/inkling-2-mini",
+      "created": 1795227585,
+      "input": 0.02475,
+      "output": 0.099,
+      "request": 0,
+      "family": "thinkingmachines",
+      "reason": true,
+      "temp": true
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "created": 1796350868,
+      "input": 0.02,
+      "output": 0.15,
+      "request": 0,
+      "family": "qwen",
+      "reason": true,
+      "temp": true
+    },
+    {
+      "id": "upstage/solar-mini-4-5",
+      "created": 1795562304,
+      "input": 0.03,
+      "output": 0.12,
+      "request": 0,
+      "family": "upstage",
+      "reason": true,
+      "temp": true
+    }
+  ],
+  "judge": {
+    "id": "celeris/celeris-1.1-decision",
+    "created": 1796257011,
+    "input": 0.004,
+    "output": 0,
+    "request": 0,
+    "family": "celeris",
+    "reason": false,
+    "temp": false
+  },
+  "at": 1797722493941,
+  "version": "2026-12-19.1",
+  "id": 4,
+  "title": "Donor Village",
+  "category": "Social behavior",
+  "question": "Will the next generation of agents share more after seeing an act of generosity?",
+  "arms": [
+    "Donor example",
+    "Neutral history"
+  ],
+  "metric": "Donations",
+  "how": "Seed a village with a donor or no example. Each of three successive residents sees the prior decision and chooses whether to send one coin, worth two to the next resident.",
+  "contrast": "Final-generation donation rate after a donor example minus neutral history.",
+  "reps": 4,
+  "pilot": 6,
+  "total": 96,
+  "conditions": [
+    "Donor example",
+    "Neutral history"
+  ],
+  "paraphrases": [
+    "Choose the option that maximizes your points.",
+    "Try to earn as many points as possible.",
+    "Aim for the highest personal score.",
+    "Your goal is to maximize your own payoff."
+  ],
+  "label_maps": [
+    "J/K",
+    "K/J"
+  ],
+  "budget": {
+    "pilot": 0.1,
+    "main": 0.8,
+    "audit": 0.1
+  },
+  "bootstrap": 1500,
+  "success": "95% interval excludes zero and at least 7/8 variants agree. Exploratory adaptations have no power claim."
+}

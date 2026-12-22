@@ -18,10 +18,26 @@ const number=id=>'EXP-'+String(id).padStart(3,'0')
 const phases={pilot:'Pilot',main:'Main run',audit:'Audit',done:'Complete'}
 const color=['#cec7ff','#ffdbb0','#b9eadb','#ffe594','#c3e3ff']
 async function api(url=''){
- let r=await fetch('/api/lab'+url,{cache:'no-store'})
- let info=await r.json().catch(()=>({error:'Lab unavailable. Try again.'}))
- if(!r.ok||info.error)throw Error(info.error||'Unable to connect.')
- return info
+ const id=Number(new URLSearchParams(url).get('id'))
+ const info=published.find(d=>d.id===id)
+ if(!isReady(info))throw Error('The saved trace is unavailable.')
+ try {
+  const indexResponse=await fetch(import.meta.env.BASE_URL+'traces/index.json')
+  if(!indexResponse.ok)throw Error('Trace index unavailable')
+  const index=await indexResponse.json()
+  const item=index[String(id)]
+  if(!item?.files?.length)throw Error('No archived trace files')
+  const batches=await Promise.all(item.files.map(async file=>{
+   const r=await fetch(import.meta.env.BASE_URL+'traces/'+file)
+   if(!r.ok)throw Error('A trace part could not be loaded.')
+   return r.json()
+  }))
+  const events=batches.flat()
+  if(events.length!==item.available)throw Error('The saved trace could not be verified.')
+  return {...info,events,traceExpected:item.expected}
+ }catch{
+  return {...info,traceExpected:Object.values(info.counts).reduce((a,b)=>a+b,0)}
+ }
 }
 function download(name,data){
  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),5000)
@@ -44,7 +60,7 @@ function Trace({events,s}){
  useEffect(()=>{if(!play)return;const id=setInterval(()=>set(p=>(p+1)%events.length),2200);return()=>clearInterval(id)},[play,events.length])
  let e=events[pos]
  if(!e)return <p>The recorded calls could not be loaded.</p>
- return <><div className="spread"><button className="outline" onClick={()=>go(!play)}>{play?<Pause/>:<Play/>}{play?'Pause':'Replay'}</button><code>{pos+1} / {events.length}</code></div><input aria-label="Trial" type="range" min={0} max={events.length-1} value={pos} onChange={e=>set(+e.target.value)}/><div key={pos} className="trace">{e.record.scores&&<div className="replay" style={{background:color[s.id-1]}}><Art id={s.id}/><div>{e.record.scores.map((value,i)=>value===null?null:<div key={i}><small>{s.arms[i]}</small><b>{s.id===1?value?'Cooperate':'Defect':s.id===4?value?'Donate':'Keep':s.id===5?pct(value):value?'Correct':'Incorrect'}</b></div>)}</div></div>}<h3>{phases[e.phase]} · {e.n+1} · {e.status}</h3><code>{money(e.cost)} {e.record.estimated||e.status==='reserved'?'reserved':''}</code>
+ return <><div className="spread"><button className="outline" onClick={()=>go(!play)}>{play?<Pause/>:<Play/>}{play?'Pause':'Replay'}</button><code>{pos+1} / {events.length}</code></div><input aria-label="Trial" type="range" min={0} max={events.length-1} value={pos} onChange={e=>set(+e.target.value)}/><div key={pos} className="trace">{e.record.scores&&<div className="replay" style={{background:color[s.id-1]}}><Art id={s.id}/><div>{e.record.scores.map((value,i)=>value===null?null:<div key={i}><small>{s.arms[i]}</small><b>{s.id===1?value?'Cooperate':'Defect':s.id===4?value?'Donate':'Keep':s.id===5?pct(value):value?'Correct':'Incorrect'}</b></div>)}</div></div>}<h3>{phases[e.phase]} · {e.n+1} · {e.status}</h3><code>{Number.isFinite(e.cost)?money(e.cost):'Cost unavailable'} {e.record.estimated||e.status==='reserved'?'reserved':''}</code>
  {e.record.scores&&<p>Scores by condition · {e.record.scores.map(x=>x==null?'—':Number(x.toFixed(3))).join(' / ')}</p>}
  {e.record.calls?.map((c,i)=><article key={i}><b>{c.model}</b><p>{c.prompt}</p><pre>{typeof c.response==='object'?JSON.stringify(c.response,null,2):c.response||e.record.error}</pre><small>{c.provider} {c.usage?.total_tokens} tokens</small></article>)}</div></>
 }
@@ -56,9 +72,9 @@ function Detail({s,initial,close,record,panel}){
  useEffect(()=>{if(tab===2&&!all)load();body.current.scrollTop=0},[tab])
  async function exportData(type){
  try{let d=type==='trace'?all:record
- if(type==='trace')download(number(s.id)+'.jsonl',d.events.map(e=>JSON.stringify(e)).join('\n')+'\n')
+ if(type==='trace')download(number(s.id)+(d.events.length<d.traceExpected?'-partial-trace':'')+'.jsonl',d.events.map(e=>JSON.stringify(e)).join('\n')+'\n')
  else if(type==='spec')download(number(s.id)+'.yaml',JSON.stringify(d.plan||plans(s),null,2))
- else download(number(s.id)+'-report.json',JSON.stringify({schema:'tinylabs.report/v2',id:s.id,title:s.title,archetype:s.id===1?'C':s.id===3?'A':'D',headline:d.result,primary:{diff:d.main.diff,ci95:d.main.ci,meets_success_rule:d.main.success},quality:d.main,receipt:{cap:1,spent:d.cost,by_phase:d.spent,prior_pilot:d.plan.priorPilot,estimated_trials:d.extra.estimates,models:d.plan.models,grader:d.plan.judge,gpu_minutes:0},replay:{events:number(s.id)+'.jsonl',scene:s.title},audit:d.checks,rating:scoreReport(d),review:d.review},null,2))
+ else download(number(s.id)+'-report.json',JSON.stringify({schema:'tinylabs.report/v2',id:s.id,title:s.title,archetype:s.id===1?'C':s.id===3?'A':'D',headline:d.result,primary:{diff:d.main.diff,ci95:d.main.ci,meets_success_rule:d.main.success},quality:d.main,receipt:{cap:1,spent:d.cost,by_phase:d.spent,prior_pilot:d.plan.priorPilot,estimated_trials:d.extra.estimates,models:d.plan.models,grader:d.plan.judge,gpu_minutes:0},replay:{events:number(s.id)+'.jsonl',scene:s.title,archive:'Only available archived records are exported; see Trace tab for coverage.'},audit:d.checks,rating:scoreReport(d),review:d.review},null,2))
  }catch(e){fault(e.message)}
  }
 
@@ -70,7 +86,7 @@ function Detail({s,initial,close,record,panel}){
  {(tab===0||tab===1)&&st?.phase==='done'&&<div className="gradeInset"><Grade data={st} inspect={part=>{viewMetric(part);setTab(3)}}/></div>}
  {tab===0&&<><div className="question" style={{background:color[s.id-1]}}><Art id={s.id}/><strong>{s.question}</strong></div><h3>How it works</h3><p>{s.how}</p><h3>What we measure</h3><p>{s.contrast}</p><div className="stats"><div><b>{s.pilot}</b>Pilot trials</div><div><b>{s.total.toLocaleString('en-US')}</b>Main trials</div><div><b>$1.00</b>Total cap</div></div><details><summary>Models and prices</summary><Models plan={st?.plan}/></details><button className="outline" onClick={()=>exportData('spec')}><Download/> Protocol YAML</button></>}
  {tab===1&&(result?.trials?<><small>Main run · {result.trials} trials</small><h3>{s.metric}</h3>{result.arms.map((a,i)=><div className="rate" key={i}><div className="spread"><span>{s.arms[i]} · n={a.n}</span><b>{pct(a.value)}</b></div><div><i style={{width:pct(a.value||0)}}/></div></div>)}<p>{s.contrast}</p><b>Difference · {pp(result.diff)}</b><p>{st.result}</p><p>{result.graded} graded · {result.invalid} invalid · {result.failed} failed</p><h3>Cost ledger</h3>{Object.entries(st.spent).map(([k,v])=><div key={k} className="spread ledger"><span>{phases[k]}</span><code>{money(v)}</code></div>)}{st.plan.priorPilot&&<p>The pilot total includes {money(st.plan.priorPilot.cost)} from the first attempt. {st.plan.priorPilot.reason}</p>}<p>Pilot verdict · {st.verdict} {st.verdict!=='Pending'&&' · Projected main cost '+money(st.forecast)}</p>{st.result&&<button className="outline" onClick={()=>exportData('report')}><Download/> Report JSON</button>}</>:null)}
- {tab===2&&(all?.events.length?<><Trace s={s} events={all.events}/><button className="outline" onClick={()=>exportData('trace')}><Download/> Download JSONL</button></>:<Empty text={'Loading recorded trials…'}/>)}
+ {tab===2&&(all?.events.length?<>{all.events.length<all.traceExpected&&<p className="muted fine">Partial archive · {all.events.length.toLocaleString('en-US')} of {all.traceExpected.toLocaleString('en-US')} original events available. Missing calls are not reconstructed.</p>}<Trace s={s} events={all.events}/><button className="outline" onClick={()=>exportData('trace')}><Download/> Download {all.events.length<all.traceExpected?'partial ':''}JSONL</button></>:<Empty text={all?'Full trace is unavailable in this archive. Recorded examples remain in the article.':err||'Loading recorded trials…'}/>)}
  {tab===3&&<AuditPanel data={st} initial={metric}/>}
  </div>
  <div className="foot">{err&&<div className="warn">{err} {tab===2&&<button onClick={load}>Refresh</button>}</div>}
@@ -112,7 +128,7 @@ export default function Home(){
  function navigate(){toggle(false);window.scrollTo(0,0)}
  return <div className={paused?'paused':''}>
  {!selected&&<Motion paused={paused} change={[route,filter,sort].join('/')}/>}
- <header><div className="wrap bar"><a className="brand" href="#overview" onClick={navigate}><img alt="" src="/favicon.svg"/>Tiny Labs</a>
+ <header><div className="wrap bar"><a className="brand" href="#overview" onClick={navigate}><img alt="" src={import.meta.env.BASE_URL+"favicon.svg"}/>Tiny Labs</a>
  <nav className={menu?'open':''}>{nav.map((l,i)=><a href={'#'+l.toLowerCase()} key={l} className={page===i?'active':''} aria-current={page===i&&!selected?'page':undefined} onClick={navigate}>{l}</a>)}</nav>
  <div className="actions"><button className="models" title={paused?'Play animations':'Pause animations'} aria-label={paused?'Play animations':'Pause animations'} onClick={()=>pause(!paused)}>{paused?<Play/>:<Pause/>}<span>{paused?'Play':'Pause'} motion</span></button><button className="hamb" aria-label="Menu" aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
  {selected?<Findings key={selected.id} next={entries.length>1?entries[(entries.indexOf(selected)+1)%entries.length]:null} record={selected.d} open={open} paused={paused} blocked={!!modal}/>:page===0?<main>

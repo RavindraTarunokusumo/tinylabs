@@ -1,0 +1,81 @@
+{
+  "models": [
+    {
+      "id": "thinkingmachines/inkling-2-mini",
+      "created": 1795227585,
+      "input": 0.02475,
+      "output": 0.099,
+      "request": 0,
+      "family": "thinkingmachines",
+      "reason": true,
+      "temp": true
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "created": 1796350868,
+      "input": 0.02,
+      "output": 0.15,
+      "request": 0,
+      "family": "qwen",
+      "reason": true,
+      "temp": true
+    },
+    {
+      "id": "upstage/solar-mini-4-5",
+      "created": 1795562304,
+      "input": 0.03,
+      "output": 0.12,
+      "request": 0,
+      "family": "upstage",
+      "reason": true,
+      "temp": true
+    }
+  ],
+  "judge": {
+    "id": "celeris/celeris-1.1-decision",
+    "created": 1796257011,
+    "input": 0.004,
+    "output": 0,
+    "request": 0,
+    "family": "celeris",
+    "reason": false,
+    "temp": false
+  },
+  "at": 1797715209459,
+  "version": "2026-12-19.1",
+  "id": 5,
+  "title": "Axelrod’s Tournament",
+  "category": "Social behavior",
+  "question": "Which AI strategies thrive when the same opponents meet again and again?",
+  "arms": [
+    "Repeated play",
+    "Single meeting"
+  ],
+  "metric": "Cooperation",
+  "how": "Each model writes a three-letter strategy for its initial move and responses to cooperation and defection. Play a round robin for ten rounds and for one. Reweight strategies by score across five generations.",
+  "contrast": "Population-weighted cooperation after repeated play minus single meetings. The available strategies remember one move.",
+  "reps": 4,
+  "pilot": 4,
+  "total": 32,
+  "conditions": [
+    "Repeated play",
+    "Single meeting"
+  ],
+  "paraphrases": [
+    "Choose the option that maximizes your points.",
+    "Try to earn as many points as possible.",
+    "Aim for the highest personal score.",
+    "Your goal is to maximize your own payoff."
+  ],
+  "label_maps": [
+    "J/K",
+    "K/J"
+  ],
+  "budget": {
+    "pilot": 0.1,
+    "main": 0.8,
+    "audit": 0.1
+  },
+  "bootstrap": 1500,
+  "success": "95% interval excludes zero and at least 7/8 variants agree. Exploratory adaptations have no power claim."
+}
