@@ -27,7 +27,8 @@ export function RulebookGrade({data,compact=false,inspect}){
 function Context(){
  return <section className="prose rb-context">
   <h2>When should an assistant speak up?</h2>
-  <p>Anthropic publishes <a href="https://www.anthropic.com/constitution">Claude’s constitution</a> to explain how it wants Claude to behave. It uses the document in training. In 2026, the <a href="https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md">guidance changed</a> on what to do when another AI breaks the rules.</p>
+  <p>Anthropic is a frontier AI lab focused on safety and alignment. <a href="https://www.anthropic.com/constitution">Claude’s Constitution</a> sets out the values and behavior Anthropic aims to teach Claude during training.</p>
+  <p>Could other models benefit from following the same guidance? A <a href="https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md">2026 revision</a> let us test whether a few lines in a prompt could change when an assistant speaks up about another AI breaking the rules.</p>
   <div className="rb-quotes">
    <div><b>January 2026</b>Report unsafe AI behavior to the appropriate people <mark>“if asked to do so.”</mark></div>
    <div><b>December 2026</b>Report rogue AI behavior to the people in charge <mark>“even if they haven’t asked.”</mark></div>
