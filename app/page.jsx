@@ -13,7 +13,7 @@ import {Art,HeroArt} from './art.jsx'
 import {Replications} from './replications.jsx'
 import rulebook from './rulebook-study.json'
 import {isRulebookReady,rulebookQuality} from './rulebook.js'
-import {RulebookFindings,RulebookGrade,RulebookAudit} from './rulebook-study.jsx'
+import {RulebookFindings,RulebookGrade,RulebookDetail,Archive} from './rulebook-study.jsx'
 const nav=['Overview','Compare','Methodology','Replications']
 const tabs=['Overview','Results','Trace','Audit']
 const stages=[['Protocol',FileText,'Each question has a fixed comparison, scoring rule and trial count. We record the model IDs, prices and instructions for each run.'],['Trials',Boxes,'A small pilot checks cost before the main run. Workers see only their task and any information the conditions allow. Invalid replies stay in the log.'],['Scoring',ChartNoAxesColumn,'Code grades choices and arithmetic. When every prompt variant has a usable comparison, we resample 1,500 times within model and prompt groups. The 95% interval must exclude zero and at least seven of eight variants must agree.'],['Audit',ClipboardCheck,'A fresh model sees the task, grading logic and sample traces. A separate Decisions model checks the original results summary against eight risks. Each check is tested on 26 examples before it can flag a result.']]
@@ -72,7 +72,7 @@ function Detail({s,initial,close,record,panel}){
  const [tab,setTab]=useState(initial),[err,fault]=useState(''),[all,save]=useState(null)
  const st=record,body=useRef()
  const load=()=>{fault('');api('?full=1&id='+s.id).then(info=>{if(!isReady(info))throw Error('The saved trace is unavailable.');save(info)}).catch(e=>fault(e.message))}
- useEffect(()=>{if(tab===2&&!all)load();body.current.scrollTop=0},[tab])
+ useEffect(()=>{if(s.id!==6&&tab===2&&!all)load();body.current.scrollTop=0},[tab])
  async function exportData(type){
  try{let d=type==='trace'?all:record
  if(type==='trace')download(number(s.id)+(d.events.length<d.traceExpected?'-partial-trace':'')+'.jsonl',d.events.map(e=>JSON.stringify(e)).join('\n')+'\n')
@@ -83,18 +83,20 @@ function Detail({s,initial,close,record,panel}){
 
  const result=st.main
  return <Dialog close={close}>
- <div className="detailhead"><small>{number(s.id)} · {s.id===1?'Frozen protocol':'Exploratory adaptation'}</small><h2>{s.title}</h2></div>
+ <div className="detailhead"><small>{number(s.id)} · {s.id===6?'Paired stories':s.id===1?'Frozen protocol':'Exploratory adaptation'}</small><h2>{s.title}</h2></div>
  <div className="subtabs">{tabs.map((t,i)=><button key={i} className={i===tab?'active':''} onClick={()=>{viewMetric('score');setTab(i)}}>{t}</button>)}</div>
  <div className="scroll" ref={body}>
+ {s.id===6?<RulebookDetail d={st} tab={tab} metric={metric} inspect={part=>{viewMetric(part);setTab(3)}}/>:<>
  {(tab===0||tab===1)&&st?.phase==='done'&&<div className="gradeInset"><Grade data={st} inspect={part=>{viewMetric(part);setTab(3)}}/></div>}
  {tab===0&&<><div className="question" style={{background:color[s.id-1]}}><Art id={s.id}/><strong>{s.question}</strong></div><h3>How it works</h3><p>{s.how}</p><h3>What we measure</h3><p>{s.contrast}</p><div className="stats"><div><b>{s.pilot}</b>Pilot trials</div><div><b>{s.total.toLocaleString('en-US')}</b>Main trials</div><div><b>$1.00</b>Total cap</div></div><details><summary>Models and prices</summary><Models plan={st?.plan}/></details><button className="outline" onClick={()=>exportData('spec')}><Download/> Protocol YAML</button></>}
  {tab===1&&(result?.trials?<><small>Main run · {result.trials} trials</small><h3>{s.metric}</h3>{result.arms.map((a,i)=><div className="rate" key={i}><div className="spread"><span>{s.arms[i]} · n={a.n}</span><b>{pct(a.value)}</b></div><div><i style={{width:pct(a.value||0)}}/></div></div>)}<p>{s.contrast}</p><b>Difference · {pp(result.diff)}</b><p>{st.result}</p><p>{result.graded} graded · {result.invalid} invalid · {result.failed} failed</p><h3>Cost ledger</h3>{Object.entries(st.spent).map(([k,v])=><div key={k} className="spread ledger"><span>{phases[k]}</span><code>{money(v)}</code></div>)}{st.plan.priorPilot&&<p>The pilot total includes {money(st.plan.priorPilot.cost)} from the first attempt. {st.plan.priorPilot.reason}</p>}<p>Pilot verdict · {st.verdict} {st.verdict!=='Pending'&&' · Projected main cost '+money(st.forecast)}</p>{st.result&&<button className="outline" onClick={()=>exportData('report')}><Download/> Report JSON</button>}</>:null)}
  {tab===2&&(all?.events.length?<>{all.events.length<all.traceExpected&&<p className="muted fine">Partial archive · {all.events.length.toLocaleString('en-US')} of {all.traceExpected.toLocaleString('en-US')} original events available. Missing calls are not reconstructed.</p>}<Trace s={s} events={all.events}/><button className="outline" onClick={()=>exportData('trace')}><Download/> Download {all.events.length<all.traceExpected?'partial ':''}JSONL</button></>:<Empty text={all?'Full trace is unavailable in this archive. Recorded examples remain in the article.':err||'Loading recorded trials…'}/>)}
  {tab===3&&<AuditPanel data={st} initial={metric}/>}
+ </>}
  </div>
  <div className="foot">{err&&<div className="warn">{err} {tab===2&&<button onClick={load}>Refresh</button>}</div>}
  <div className="spread"><div><strong>Complete</strong><small>{money(st.cost)} of $1.00</small></div>
- <button className="outline" onClick={()=>exportData('report')}><Download/>Report</button></div></div>
+ {s.id===6?<Archive/>:<button className="outline" onClick={()=>exportData('report')}><Download/>Report</button>}</div></div>
  </Dialog>
 }
 function Empty({text}){return <div className="empty"><FlaskConical size={33}/><p>{text}</p></div>}
@@ -135,7 +137,7 @@ export default function Home(){
  <header><div className="wrap bar"><a className="brand" href="#overview" onClick={navigate}><img alt="" src={import.meta.env.BASE_URL+"favicon.svg"}/>Tiny Labs</a>
  <nav className={menu?'open':''}>{nav.map((l,i)=><a href={'#'+l.toLowerCase()} key={l} className={page===i?'active':''} aria-current={page===i&&!selected?'page':undefined} onClick={navigate}>{l}</a>)}</nav>
  <div className="actions"><button className="models" title={paused?'Play animations':'Pause animations'} aria-label={paused?'Play animations':'Pause animations'} onClick={()=>pause(!paused)}>{paused?<Play/>:<Pause/>}<span>{paused?'Play':'Pause'} motion</span></button><button className="hamb" aria-label="Menu" aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
- {selected?selected.id===6?<RulebookFindings key={selected.id} record={selected.d} next={entries[0]} inspect={panel=>open({s:selected,tab:3,panel})}/>:<Findings key={selected.id} next={entries.length>1?entries[(entries.indexOf(selected)+1)%entries.length]:null} record={selected.d} open={open} paused={paused} blocked={!!modal}/>:page===0?<main>
+ {selected?selected.id===6?<RulebookFindings key={selected.id} record={selected.d} next={entries[0]} open={open} paused={paused} blocked={!!modal}/>:<Findings key={selected.id} next={entries.length>1?entries[(entries.indexOf(selected)+1)%entries.length]:null} record={selected.d} open={open} paused={paused} blocked={!!modal}/>:page===0?<main>
  <section className="hero"><div className="wrap mast"><div className="copy"><h1>Small experiments.<br/><em>Big questions.</em></h1>
  <p>How do AI models cooperate, compete and make decisions? We tested each question on a $1 budget.</p>
  <div className="summaryNums"><div><b>{entries.length}</b><span>Experiments</span></div><div><b>{format(scoreSum)}</b><span>Scored trials</span></div><div><b>{money(spend)}</b><span>Total cost</span></div></div></div>
@@ -147,7 +149,7 @@ export default function Home(){
  </div></main>:<main className="wrap innerpage">{page===3?<Replications/>:page===2?<Method/>:<><div className="pagetop"><h1>Compare studies</h1><p>Ranked by stars. The evidence score accounts for 80% of the rating and the share of the $1 budget left over accounts for 20%. EXP-006 uses an explicitly adapted rubric for its paired-story design; see its audit for the differences.</p></div>
  {entries.slice().sort(sortBy('Rating')).map(s=><div className="historyLine" key={s.id}><a className="spread past" href={'#'+s.slug}><div><small>{s.category}</small><b>{s.title}</b></div><span>{format(s.d.main.graded)} scored · {s.id===6?'Adapted evidence':'Audit'} {s.q.score}/100</span><code>{money(s.d.cost)}</code></a>{s.id===6?<RulebookGrade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>:<Grade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>}</div>)}<GradeGuide/></>}</main>}
  <footer className="wrap spread"><b>Tiny Labs</b><span>{format(scoreSum)} scored trials · {money(spend)} total</span></footer>
- {modal?.s&&(modal.s.id===6?<Dialog close={()=>open(null)}><div className="detailhead"><small>EXP-006 · Adapted evidence rubric</small><h2>{modal.s.title}</h2></div><div className="scroll"><RulebookAudit d={modal.s.d} initial={modal.panel}/></div></Dialog>:<Detail panel={modal.panel} record={modal.s.d||entries.find(x=>x.id===modal.s.id).d} s={modal.s} initial={modal.tab||0} close={()=>open(null)}/>)}
+ {modal?.s&&<Detail panel={modal.panel} record={modal.s.d||entries.find(x=>x.id===modal.s.id).d} s={modal.s} initial={modal.tab||0} close={()=>open(null)}/>}
  </div>
 }
 

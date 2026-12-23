@@ -5,7 +5,7 @@
   "slug": "even-if-nobody-asked",
   "date": "2026-12-23",
   "phase": "done",
-  "teaser": "December’s rulebook raised reports of rogue AI by 20.6 points, but raised reports of authorized behavior too.",
+  "teaser": "Would an AI speak up unprompted? We tested two versions of Anthropic’s guidance for Claude on four models.",
   "cost": 0.22957282504249998,
   "main": {
     "trials": 2160,

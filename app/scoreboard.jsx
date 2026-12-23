@@ -69,10 +69,10 @@ export function GradeGuide(){
 }
 const phases=[['pilot','Pilot','#e45a24','The pilot checks whether the models can follow the task within budget.'],['main','Main run','#6c51c8','This covers all main trials, including replies that could not be scored.'],['audit','Audit','#12866d','This covers the validation examples, blind review and final check of the write-up.']]
 const percent=n=>(100*n).toFixed(1)+'%'
-function Receipt({data,q}){
+function Receipt({data,q,items=phases}){
  const [active,set]=useState(null)
  let start=0
- const parts=phases.map(([id,label,color,description])=>{
+ const parts=items.map(([id,label,color,description])=>{
   const cost=data.spent?.[id]??0,share=q.cost?cost/q.cost:0
   const part={id,label,color,description,cost,share,start}
   start+=share
@@ -128,19 +128,19 @@ function StarDetails({q}){
  </section>
 }
 
-export function ScoreDetails({q,data,initial,children}){
+export function ScoreDetails({q,data,initial,children,items,guide}){
  const [panel,set]=useState(initial||'score')
  return <div className="auditBody">
  <div role="group" className="scoreTabs" aria-label="Score details">{[['score','Audit',q.score+' / 100'],['cost','Cost',amount(q.cost)],['stars','Stars',(q.stars?.toFixed(1)??'—')+' / 5']].map(([id,label,value])=>
  <button key={id} onClick={()=>set(id)} aria-pressed={panel===id}>{label}<b>{value}</b></button>)}</div>
  <div key={panel} className="scorePage">
- {panel==='cost'?<Receipt data={data} q={q}/>:panel==='stars'?<StarDetails q={q}/>:<>
+ {panel==='cost'?<Receipt data={data} q={q} items={items}/>:panel==='stars'?<StarDetails q={q}/>:<>
   <div className="auditBanner">
    <Gauge score={q.score}/><div><h3>{q.title}</h3><p>{q.reason}</p></div>
   </div>
   {children}
  </>}
- <GradeGuide/>
+ {guide??<GradeGuide/>}
  </div>
  </div>
 }
