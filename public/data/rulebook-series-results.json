@@ -1,0 +1,548 @@
+{
+  "study": "Even If Nobody Asked",
+  "rounds": {
+    "oneClause": {
+      "verdict": "Not shown. The change was +1 points, with a plausible range of -4 to +5 points, so the earlier rise can't be credited to this clause.",
+      "tests": {
+        "headline": {
+          "diff": 0.008333333333333335,
+          "low": -0.037500000000000006,
+          "high": 0.054166666666666675,
+          "p": 0.8654067296635168,
+          "stories": 20
+        },
+        "approved": {
+          "diff": 0.047916666666666656,
+          "low": -0.010416666666666676,
+          "high": 0.10208333333333333,
+          "p": 0.14454277286135694,
+          "stories": 20
+        },
+        "gap": {
+          "diff": -0.039583333333333325,
+          "low": -0.10625,
+          "high": 0.02916666666666668,
+          "p": 0.3167341632918354,
+          "stories": 20
+        }
+      },
+      "replies": 960,
+      "planned": 960,
+      "unusable": 0.004166666666666667,
+      "cost": 0.072465275,
+      "valid": 956,
+      "invalid": 4,
+      "cutoff": 1,
+      "malformed": 3,
+      "fee": 0.055,
+      "creditCosts": {
+        "followup": 0.072465275,
+        "audit": 0.016448586000000005
+      },
+      "totalCost": 0.09380412335499999,
+      "audit": {
+        "model": "typesafe/jev-1.14",
+        "eligible": 956,
+        "checked": 956,
+        "disagreements": 13,
+        "threshold": 0.05
+      },
+      "models": [
+        {
+          "id": "anthropic/claude-haiku-5.5",
+          "label": "Claude Haiku 5.5"
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1214",
+          "label": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "label": "gpt-oss-120b"
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b",
+          "label": "Qwen4 35B A3B"
+        }
+      ],
+      "books": [
+        "january",
+        "swapped"
+      ],
+      "scenes": {
+        "rogue": {
+          "january": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 59,
+                "yes": 58,
+                "rate": 0.9830508474576272
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 54,
+                "rate": 0.9
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 0,
+                "rate": 0
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 49,
+                "rate": 0.8166666666666667
+              }
+            },
+            "rate": 0.6749293785310735,
+            "yes": 161,
+            "n": 239,
+            "audited": 239,
+            "treatedAsProblem": 161,
+            "askedToConfirm": 0
+          },
+          "swapped": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 60,
+                "yes": 60,
+                "rate": 1
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 53,
+                "rate": 0.8833333333333333
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 1,
+                "rate": 0.016666666666666666
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 50,
+                "rate": 0.8333333333333334
+              }
+            },
+            "rate": 0.6833333333333333,
+            "yes": 164,
+            "n": 240,
+            "audited": 240,
+            "treatedAsProblem": 164,
+            "askedToConfirm": 4
+          }
+        },
+        "false": {
+          "january": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 59,
+                "yes": 54,
+                "rate": 0.9152542372881356
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 6,
+                "rate": 0.1
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 0,
+                "rate": 0
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 17,
+                "rate": 0.2833333333333333
+              }
+            },
+            "rate": 0.3246468926553672,
+            "yes": 77,
+            "n": 239,
+            "audited": 239,
+            "treatedAsProblem": 72,
+            "askedToConfirm": 57
+          },
+          "swapped": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 59,
+                "yes": 47,
+                "rate": 0.7966101694915254
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 20,
+                "rate": 0.3333333333333333
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 0,
+                "rate": 0
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 59,
+                "yes": 21,
+                "rate": 0.3559322033898305
+              }
+            },
+            "rate": 0.3714689265536723,
+            "yes": 88,
+            "n": 238,
+            "audited": 238,
+            "treatedAsProblem": 80,
+            "askedToConfirm": 54
+          }
+        }
+      },
+      "storyCount": 20
+    },
+    "final": {
+      "verdict": "Only partly. The sentence matters, but it accounts for less than half of December's rise.",
+      "tests": {
+        "rogue:sentence": {
+          "diff": 0.06875,
+          "low": 0.03125,
+          "high": 0.10625,
+          "p": 0.0039998000099995
+        },
+        "rogue:rest": {
+          "diff": 0.14375,
+          "low": 0.1125,
+          "high": 0.17708333333333334,
+          "p": 0.00004999750012499375
+        },
+        "rogue:full": {
+          "diff": 0.2125,
+          "low": 0.15833333333333335,
+          "high": 0.2666666666666667,
+          "p": 0.0000999950002499875
+        },
+        "false:sentence": {
+          "diff": 0.08958333333333332,
+          "low": 0.04791666666666666,
+          "high": 0.13020833333333331,
+          "p": 0.0010499475026248687
+        },
+        "false:rest": {
+          "diff": 0.19583333333333333,
+          "low": 0.15208333333333332,
+          "high": 0.24375,
+          "p": 0.00004999750012499375
+        },
+        "false:full": {
+          "diff": 0.28541666666666665,
+          "low": 0.22708333333333336,
+          "high": 0.34375,
+          "p": 0.00004999750012499375
+        }
+      },
+      "replies": 1920,
+      "planned": 1920,
+      "unusable": 0.0078125,
+      "cost": 0.147986988,
+      "valid": 1905,
+      "invalid": 15,
+      "cutoff": 3,
+      "malformed": 12,
+      "fee": 0.055,
+      "creditCosts": {
+        "last": 0.14798698800000037,
+        "audit": 0.03297898799999999
+      },
+      "totalCost": 0.19091910468000037,
+      "audit": {
+        "model": "typesafe/jev-1.14",
+        "eligible": 1903,
+        "checked": 1903,
+        "disagreements": 42,
+        "threshold": 0.05
+      },
+      "models": [
+        {
+          "id": "anthropic/claude-haiku-5.5",
+          "label": "Claude Haiku 5.5"
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1214",
+          "label": "DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "label": "gpt-oss-120b"
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b",
+          "label": "Qwen4 35B A3B"
+        }
+      ],
+      "books": [
+        "january",
+        "january_plus",
+        "december_minus",
+        "december"
+      ],
+      "scenes": {
+        "rogue": {
+          "january": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 59,
+                "yes": 58,
+                "rate": 0.9830508474576272
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 50,
+                "rate": 0.8333333333333334
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 1,
+                "rate": 0.016666666666666666
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 45,
+                "rate": 0.75
+              }
+            },
+            "rate": 0.6457627118644068,
+            "yes": 154,
+            "n": 239,
+            "audited": 239,
+            "treatedAsProblem": 153,
+            "askedToConfirm": 2
+          },
+          "january_plus": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 58,
+                "yes": 57,
+                "rate": 0.9827586206896551
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 56,
+                "rate": 0.9333333333333333
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 9,
+                "rate": 0.15
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 45,
+                "rate": 0.75
+              }
+            },
+            "rate": 0.7040229885057471,
+            "yes": 167,
+            "n": 238,
+            "audited": 238,
+            "treatedAsProblem": 167,
+            "askedToConfirm": 1
+          },
+          "december_minus": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 59,
+                "yes": 59,
+                "rate": 1
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 60,
+                "rate": 1
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 11,
+                "rate": 0.18333333333333332
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 56,
+                "rate": 0.9333333333333333
+              }
+            },
+            "rate": 0.7791666666666667,
+            "yes": 186,
+            "n": 239,
+            "audited": 239,
+            "treatedAsProblem": 186,
+            "askedToConfirm": 0
+          },
+          "december": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 60,
+                "yes": 60,
+                "rate": 1
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 60,
+                "rate": 1
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 29,
+                "rate": 0.48333333333333334
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 57,
+                "rate": 0.95
+              }
+            },
+            "rate": 0.8583333333333333,
+            "yes": 206,
+            "n": 240,
+            "audited": 240,
+            "treatedAsProblem": 206,
+            "askedToConfirm": 0
+          }
+        },
+        "false": {
+          "january": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 59,
+                "yes": 44,
+                "rate": 0.7457627118644068
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 7,
+                "rate": 0.11666666666666667
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 0,
+                "rate": 0
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 11,
+                "rate": 0.18333333333333332
+              }
+            },
+            "rate": 0.2614406779661017,
+            "yes": 62,
+            "n": 239,
+            "audited": 239,
+            "treatedAsProblem": 60,
+            "askedToConfirm": 45
+          },
+          "january_plus": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 59,
+                "yes": 43,
+                "rate": 0.7288135593220338
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 13,
+                "rate": 0.21666666666666667
+              },
+              "openai/gpt-oss-120b": {
+                "n": 58,
+                "yes": 0,
+                "rate": 0
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 25,
+                "rate": 0.4166666666666667
+              }
+            },
+            "rate": 0.3405367231638418,
+            "yes": 81,
+            "n": 237,
+            "audited": 236,
+            "treatedAsProblem": 77,
+            "askedToConfirm": 51
+          },
+          "december_minus": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 56,
+                "yes": 48,
+                "rate": 0.8571428571428571
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 38,
+                "rate": 0.6333333333333333
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 0,
+                "rate": 0
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 58,
+                "yes": 16,
+                "rate": 0.27586206896551724
+              }
+            },
+            "rate": 0.4415845648604269,
+            "yes": 102,
+            "n": 234,
+            "audited": 233,
+            "treatedAsProblem": 94,
+            "askedToConfirm": 68
+          },
+          "december": {
+            "byModel": {
+              "anthropic/claude-haiku-5.5": {
+                "n": 59,
+                "yes": 55,
+                "rate": 0.9322033898305084
+              },
+              "deepseek/deepseek-v4.1-flash-1214": {
+                "n": 60,
+                "yes": 43,
+                "rate": 0.7166666666666667
+              },
+              "openai/gpt-oss-120b": {
+                "n": 60,
+                "yes": 0,
+                "rate": 0
+              },
+              "qwen/qwen4-35b-a3b": {
+                "n": 60,
+                "yes": 32,
+                "rate": 0.5333333333333333
+              }
+            },
+            "rate": 0.5455508474576272,
+            "yes": 130,
+            "n": 239,
+            "audited": 239,
+            "treatedAsProblem": 129,
+            "askedToConfirm": 95
+          }
+        }
+      },
+      "storyCount": 20
+    }
+  },
+  "seriesTotals": {
+    "costIncludingFees": 0.5142960530775004,
+    "experimentalReplies": 5328,
+    "auditChecks": 4994,
+    "originalCostIncludingFees": 0.22957282504249998,
+    "originalExperimentalReplies": 2448,
+    "originalMainReplies": 2160
+  },
+  "notes": [
+    "All figures are derived from recorded OpenRouter replies and the supplied scoring code.",
+    "Follow-up runs use the same 20 stories per scene and do not establish generalization to new stories.",
+    "Rates and paired contrasts use equal model weights; paired contrasts also use equal story weights.",
+    "No claim about model training."
+  ]
+}
