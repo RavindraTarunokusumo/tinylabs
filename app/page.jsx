@@ -122,7 +122,10 @@ function StudyCard({s,open}){
 export default function Home(){
  const [route,go]=useState('overview'),[filter,setFilter]=useState('All'),[sort,order]=useState('Default'),[modal,open]=useState(null),[menu,toggle]=useState(false),[paused,pause]=useState(false)
  useEffect(()=>{
-  const change=()=>{go(location.hash.slice(1)||'overview');open(null);toggle(false);window.scrollTo(0,0)}
+  const change=()=>{
+   // The article was first published under another name. Keep old links working.
+   if(location.hash==='#even-if-nobody-asked')history.replaceState(null,'','#speaking-up')
+   go(location.hash.slice(1)||'overview');open(null);toggle(false);window.scrollTo(0,0)}
   change();pause(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   window.addEventListener('hashchange',change)
   return ()=>window.removeEventListener('hashchange',change)
