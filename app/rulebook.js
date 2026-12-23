@@ -10,7 +10,9 @@ export function isRulebookReady(d){
  if(d.scenes.flatMap(s=>s.conditions).reduce((sum,c)=>sum+c.n,0)!==m.graded)return false
  if(!a||a.checked!==a.eligible||a.checked<=0||a.disagreements/a.checked>.05)return false
  if(!['headline','outside','false_alarm','judgment'].every(k=>{const t=d.tests?.[k];return t?.stories===20&&[t.diff,t.low,t.high,t.p].every(Number.isFinite)&&t.low<=t.high&&t.p>=0&&t.p<=1}))return false
- const credits=['pilot','main','audit'].map(k=>d.credits?.[k])
+ const more=d.followups
+ if(more?.trials!==2880||!(more.scored>0)||more.scored>more.trials||more.clause?.scored+more.sentence?.scored!==more.scored)return false
+ const credits=['pilot','main','audit','clause','sentence'].map(k=>d.credits?.[k])
  return Number.isFinite(d.cost)&&d.cost>=0&&d.cost<=1&&credits.every(x=>Number.isFinite(x)&&x>=0)&&Math.abs(credits.reduce((x,y)=>x+y,0)*(1+d.fee)-d.cost)<1e-10&&d.models?.length===4&&d.examples?.length===5
 }
 

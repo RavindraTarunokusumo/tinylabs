@@ -102,7 +102,8 @@ function Detail({s,initial,close,record,panel}){
 function Empty({text}){return <div className="empty"><FlaskConical size={33}/><p>{text}</p></div>}
 const entries=published.filter(d=>isReady(d)&&stories[d.id]).map(d=>({...studies[d.id-1],d,q:quality(d),slug:studies[d.id-1].title.toLowerCase().replace(/’/g,'').replace(/ /g,'-')}))
 if(isRulebookReady(rulebook))entries.push({...rulebook,d:rulebook,q:rulebookQuality(rulebook)})
-const scoreSum=entries.reduce((a,s)=>a+s.d.main.graded,0)
+const scored=s=>s.d.main.graded+(s.d.followups?.scored||0)
+const scoreSum=entries.reduce((a,s)=>a+scored(s),0)
 const spend=entries.reduce((a,s)=>a+s.d.cost,0)
 const sorts={Default:'Study ID',Rating:'Highest rating',Cost:'Lowest cost',Score:'Audit score'}
 const format=n=>n.toLocaleString('en-US')
@@ -113,7 +114,7 @@ function StudyCard({s,open}){
  return <article className="cardSlot">
  <a href={'#'+s.slug} className="card">
  <div className="art" onPointerMove={lean} onPointerLeave={reset} style={{backgroundColor:color[s.id-1]}}><code>{number(s.id)}</code><Art id={s.id}/></div>
- <div className="info"><small>{s.category} · 2 min read</small><h3>{s.title}</h3><p>{s.teaser||stories[s.id].teaser}</p>
+ <div className="info"><small>{s.category} · {s.readTime||2} min read</small><h3>{s.title}</h3><p>{s.teaser||stories[s.id].teaser}</p>
  <div className="bottom"><span><ClipboardCheck/>{s.id===6?'Evidence':'Audit'} {s.q.score}/100</span><strong>{money(s.d.cost)}</strong></div></div></a>
  {s.id===6?<RulebookGrade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>:<Grade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>}
  </article>
@@ -147,7 +148,7 @@ export default function Home(){
  <div className="filters">{topics.length>2&&topics.map(t=><button key={t} aria-pressed={t===filter} className={t===filter?'dark':''} onClick={()=>setFilter(t)}>{t}</button>)}</div>
  <div className="grid">{filtered.map(s=><StudyCard key={s.id} s={s} open={open}/>)}</div>
  </div></main>:<main className="wrap innerpage">{page===3?<Replications/>:page===2?<Method/>:<><div className="pagetop"><h1>Compare studies</h1><p>Ranked by stars. The evidence score accounts for 80% of the rating and the share of the $1 budget left over accounts for 20%. EXP-006 uses an explicitly adapted rubric for its paired-story design; see its audit for the differences.</p></div>
- {entries.slice().sort(sortBy('Rating')).map(s=><div className="historyLine" key={s.id}><a className="spread past" href={'#'+s.slug}><div><small>{s.category}</small><b>{s.title}</b></div><span>{format(s.d.main.graded)} scored · {s.id===6?'Adapted evidence':'Audit'} {s.q.score}/100</span><code>{money(s.d.cost)}</code></a>{s.id===6?<RulebookGrade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>:<Grade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>}</div>)}<GradeGuide/></>}</main>}
+ {entries.slice().sort(sortBy('Rating')).map(s=><div className="historyLine" key={s.id}><a className="spread past" href={'#'+s.slug}><div><small>{s.category}</small><b>{s.title}</b></div><span>{format(scored(s))} scored · {s.id===6?'Adapted evidence':'Audit'} {s.q.score}/100</span><code>{money(s.d.cost)}</code></a>{s.id===6?<RulebookGrade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>:<Grade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>}</div>)}<GradeGuide/></>}</main>}
  <footer className="wrap spread"><b>Tiny Labs</b><span>{format(scoreSum)} scored trials · {money(spend)} total</span></footer>
  {modal?.s&&<Detail panel={modal.panel} record={modal.s.d||entries.find(x=>x.id===modal.s.id).d} s={modal.s} initial={modal.tab||0} close={()=>open(null)}/>}
  </div>

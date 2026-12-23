@@ -74,3 +74,18 @@
  .rb-figure .rb-mobile{display:grid;grid-template-columns:1fr}
  .rb-jump button{justify-content:space-between;width:100%}
 }
+.rb-plot{margin-top:24px;margin-bottom:24px}
+.rb-plot figcaption{font-size:18px;font-weight:720;line-height:1.35;letter-spacing:-.02em;margin-bottom:14px}
+.rb-plot .outcomeBars+.outcomeBars{margin-top:20px}
+.rb-plot .outcomeBars>b{font-size:16px;color:#56524f;margin-bottom:8px}
+.rb-plot>p{font-size:14px;color:#615e59;margin:14px 0 0}
+.rb-plot+.prose{margin-top:24px}
+.rb-more{border-top:1px solid var(--line);padding-top:34px}
+.rb-context summary{cursor:pointer}
+.headlinePlot.rb-wide .outcomeRow{grid-template-columns:1fr 60px;gap:4px 10px}
+.headlinePlot.rb-wide .outcomeRow>span{grid-column:1/-1}
+.rb-wide .outcomeRow+.outcomeRow{margin-top:14px}
+.rb-tool{width:min(100%,735px);margin:14px auto}
+.rb-tool>summary{cursor:pointer;padding:15px 18px;border:1px solid var(--line);border-radius:13px;font-size:17px;font-weight:700;color:#5935ad}
+.rb-tool>summary:hover{background:#f4f1ff}
+.rb-tool>.journalFigure{margin:12px 0 22px}
