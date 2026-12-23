@@ -2,12 +2,14 @@
   "name": "tinylabs",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22.13"},
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node scripts/test-publication.mjs && node scripts/test-quality.mjs && node scripts/test-findings.mjs && node experiments/test.mjs"
+    "test": "node scripts/test-publication.mjs && node scripts/test-quality.mjs && node scripts/test-findings.mjs && node experiments/test.mjs && node scripts/test-rulebook.mjs"
   },
   "dependencies": {
     "lucide-react": "1.31.0",

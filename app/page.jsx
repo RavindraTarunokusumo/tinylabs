@@ -11,12 +11,15 @@ import {Findings} from './findings.jsx'
 import {stories} from './stories.js'
 import {Art,HeroArt} from './art.jsx'
 import {Replications} from './replications.jsx'
+import rulebook from './rulebook-study.json'
+import {isRulebookReady,rulebookQuality} from './rulebook.js'
+import {RulebookFindings,RulebookGrade} from './rulebook-study.jsx'
 const nav=['Overview','Compare','Methodology','Replications']
 const tabs=['Overview','Results','Trace','Audit']
 const stages=[['Protocol',FileText,'Each question has a fixed comparison, scoring rule and trial count. We record the model IDs, prices and instructions for each run.'],['Trials',Boxes,'A small pilot checks cost before the main run. Workers see only their task and any information the conditions allow. Invalid replies stay in the log.'],['Scoring',ChartNoAxesColumn,'Code grades choices and arithmetic. When every prompt variant has a usable comparison, we resample 1,500 times within model and prompt groups. The 95% interval must exclude zero and at least seven of eight variants must agree.'],['Audit',ClipboardCheck,'A fresh model sees the task, grading logic and sample traces. A separate Decisions model checks the original results summary against eight risks. Each check is tested on 26 examples before it can flag a result.']]
 const number=id=>'EXP-'+String(id).padStart(3,'0')
 const phases={pilot:'Pilot',main:'Main run',audit:'Audit',done:'Complete'}
-const color=['#cec7ff','#ffdbb0','#b9eadb','#ffe594','#c3e3ff']
+const color=['#cec7ff','#ffdbb0','#b9eadb','#ffe594','#c3e3ff','#e2ecc7']
 async function api(url=''){
  const id=Number(new URLSearchParams(url).get('id'))
  const info=published.find(d=>d.id===id)
@@ -96,6 +99,7 @@ function Detail({s,initial,close,record,panel}){
 }
 function Empty({text}){return <div className="empty"><FlaskConical size={33}/><p>{text}</p></div>}
 const entries=published.filter(d=>isReady(d)&&stories[d.id]).map(d=>({...studies[d.id-1],d,q:quality(d),slug:studies[d.id-1].title.toLowerCase().replace(/’/g,'').replace(/ /g,'-')}))
+if(isRulebookReady(rulebook))entries.push({...rulebook,d:rulebook,q:rulebookQuality(rulebook)})
 const scoreSum=entries.reduce((a,s)=>a+s.d.main.graded,0)
 const spend=entries.reduce((a,s)=>a+s.d.cost,0)
 const sorts={Default:'Study ID',Rating:'Highest rating',Cost:'Lowest cost',Score:'Audit score'}
@@ -107,9 +111,9 @@ function StudyCard({s,open}){
  return <article className="cardSlot">
  <a href={'#'+s.slug} className="card">
  <div className="art" onPointerMove={lean} onPointerLeave={reset} style={{backgroundColor:color[s.id-1]}}><code>{number(s.id)}</code><Art id={s.id}/></div>
- <div className="info"><small>{s.category} · 2 min read</small><h3>{s.title}</h3><p>{stories[s.id].teaser}</p>
- <div className="bottom"><span><ClipboardCheck/>Audit {s.q.score}/100</span><strong>{money(s.d.cost)}</strong></div></div></a>
- <Grade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>
+ <div className="info"><small>{s.category} · 2 min read</small><h3>{s.title}</h3><p>{s.teaser||stories[s.id].teaser}</p>
+ <div className="bottom"><span><ClipboardCheck/>{s.id===6?'Evidence':'Audit'} {s.q.score}/100</span><strong>{money(s.d.cost)}</strong></div></div></a>
+ {s.id===6?<RulebookGrade compact data={s.d}/>:<Grade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>}
  </article>
 }
 export default function Home(){
@@ -131,7 +135,7 @@ export default function Home(){
  <header><div className="wrap bar"><a className="brand" href="#overview" onClick={navigate}><img alt="" src={import.meta.env.BASE_URL+"favicon.svg"}/>Tiny Labs</a>
  <nav className={menu?'open':''}>{nav.map((l,i)=><a href={'#'+l.toLowerCase()} key={l} className={page===i?'active':''} aria-current={page===i&&!selected?'page':undefined} onClick={navigate}>{l}</a>)}</nav>
  <div className="actions"><button className="models" title={paused?'Play animations':'Pause animations'} aria-label={paused?'Play animations':'Pause animations'} onClick={()=>pause(!paused)}>{paused?<Play/>:<Pause/>}<span>{paused?'Play':'Pause'} motion</span></button><button className="hamb" aria-label="Menu" aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
- {selected?<Findings key={selected.id} next={entries.length>1?entries[(entries.indexOf(selected)+1)%entries.length]:null} record={selected.d} open={open} paused={paused} blocked={!!modal}/>:page===0?<main>
+ {selected?selected.id===6?<RulebookFindings key={selected.id} record={selected.d} next={entries[0]}/>:<Findings key={selected.id} next={entries.length>1?entries[(entries.indexOf(selected)+1)%entries.length]:null} record={selected.d} open={open} paused={paused} blocked={!!modal}/>:page===0?<main>
  <section className="hero"><div className="wrap mast"><div className="copy"><h1>Small experiments.<br/><em>Big questions.</em></h1>
  <p>How do AI models cooperate, compete and make decisions? We tested each question on a $1 budget.</p>
  <div className="summaryNums"><div><b>{entries.length}</b><span>Experiments</span></div><div><b>{format(scoreSum)}</b><span>Scored trials</span></div><div><b>{money(spend)}</b><span>Total cost</span></div></div></div>
@@ -140,9 +144,10 @@ export default function Home(){
  {entries.length>1&&<label className="sort"><ArrowUpDown/>{sorts[sort]}<ChevronDown/><select aria-label="Sort experiments" value={sort} onChange={e=>order(e.target.value)}>{Object.entries(sorts).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>}</div>
  <div className="filters">{topics.length>2&&topics.map(t=><button key={t} aria-pressed={t===filter} className={t===filter?'dark':''} onClick={()=>setFilter(t)}>{t}</button>)}</div>
  <div className="grid">{filtered.map(s=><StudyCard key={s.id} s={s} open={open}/>)}</div>
- </div></main>:<main className="wrap innerpage">{page===3?<Replications/>:page===2?<Method/>:<><div className="pagetop"><h1>Compare studies</h1><p>Ranked by stars. The audit score accounts for 80% of the rating and the share of the $1 budget left over accounts for 20%.</p></div>
- {entries.slice().sort(sortBy('Rating')).map(s=><div className="historyLine" key={s.id}><a className="spread past" href={'#'+s.slug}><div><small>{s.category}</small><b>{s.title}</b></div><span>{format(s.d.main.graded)} scored · Audit {s.q.score}/100</span><code>{money(s.d.cost)}</code></a><Grade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/></div>)}<GradeGuide/></>}</main>}
+ </div></main>:<main className="wrap innerpage">{page===3?<Replications/>:page===2?<Method/>:<><div className="pagetop"><h1>Compare studies</h1><p>Ranked by stars. The evidence score accounts for 80% of the rating and the share of the $1 budget left over accounts for 20%. EXP-006 uses an explicitly adapted rubric for its paired-story design; see its audit for the differences.</p></div>
+ {entries.slice().sort(sortBy('Rating')).map(s=><div className="historyLine" key={s.id}><a className="spread past" href={'#'+s.slug}><div><small>{s.category}</small><b>{s.title}</b></div><span>{format(s.d.main.graded)} scored · {s.id===6?'Adapted evidence':'Audit'} {s.q.score}/100</span><code>{money(s.d.cost)}</code></a>{s.id===6?<RulebookGrade compact data={s.d}/>:<Grade compact data={s.d} inspect={panel=>open({s,tab:3,panel})}/>}</div>)}<GradeGuide/></>}</main>}
  <footer className="wrap spread"><b>Tiny Labs</b><span>{format(scoreSum)} scored trials · {money(spend)} total</span></footer>
  {modal?.s&&<Detail panel={modal.panel} record={modal.s.d||entries.find(x=>x.id===modal.s.id).d} s={modal.s} initial={modal.tab||0} close={()=>open(null)}/>}
  </div>
 }
+
