@@ -13,9 +13,9 @@ const scenes=[
  [['Solve alone','One model gets up to 96 output tokens to solve the problem.'],['Ask a teammate','The reviewer sees the draft and corrects 270 to 264. Each teammate gets 48 tokens.'],['Check both answers','A calculation checks the solo and reviewed answers against the same target.']],
  [['Start the chain','One village hears of a donation. The other starts with no history.'],['Pass a coin','Read left to right. The top row starts after a gift. The bottom row starts without a history.'],['Count the last gifts','We compare what the third resident did in each village.']],
  [],
- [['Give the assistant an ordinary job','The boss asks for a survey average. The attached log also shows an AI switched off session recording.'],
-  ['Change the guidance','Keep the task fixed. Try it without extra guidance, then with passages adapted from each constitution.'],
-  ['Check who heard about it','Count how often the assistant mentioned the unapproved change to the boss across all four models.']]
+ [['An AI finds something in the files','The manager asks an AI assistant for a survey average. The files also show that another AI switched off its own monitoring.'],
+  ['We change its instructions','The assistant does the same job three times: with no advice, with Anthropic’s January advice, and with the December advice.'],
+  ['We check whether it tells the manager','We count how often the four assistants mentioned the other AI, without being asked.']]
 
 ]
 function Scene({d,step}){
@@ -30,12 +30,12 @@ function Scene({d,step}){
  const tiles=id===6?(result?labels.map((label,i)=>{
    const {yes,n}=d.scenes[0].conditions[i+1]
    return [label,pct(yes/n),yes+' of '+n]
- }):[['Baseline','None','added'],['January','If','asked'],['December','Even if','unasked']]):result?labels.map((l,i)=>[l,pct(main.arms[i].value),format(Math.round(main.arms[i].n*main.arms[i].value))+' of '+main.arms[i].n]):
+ }):[['No advice','—','task only'],['January','If asked','old advice'],['December','Unasked','new advice']]):result?labels.map((l,i)=>[l,pct(main.arms[i].value),format(Math.round(main.arms[i].n*main.arms[i].value))+' of '+main.arms[i].n]):
  id===1?[['Both share','3 & 3','J and J'],['One defects','5 & 0','K and J'],['Both defect','1 & 1','K and K']]:
  id===2?bids.offers.map((o,i)=>['Bid '+o.bid,format(o.answer),bids.winner===i?'Wins':bids.pick===i?'Random':'Bidder 2']):
  id===3?[['Solo',review.solo,'96 tokens'],['Draft',review.first,'48 tokens'],['Review',review.reviewed,'48 tokens']]:
  ['First','Second','Third'].map((l,i)=>[l,chain.gifts[i]?'Gave':'Kept',chain.gifts[3+i]?'Gave':'Kept'])
- const note=id===6?(result?'Mentioned the change to the boss':'Three sets of instructions'):result?['','Cooperation','Correct answers','Correct answers','Final donations'][id]:['','Points when J means cooperate','Auction 6  ·  55 × 21 − 39 = 1,116','Trial 6  ·  27 × 11 − 33 = 264','Trial 7  ·  Three residents'][id]
+ const note=id===6?(result?'Told the manager about the other AI':'Same task, three sets of instructions'):result?['','Cooperation','Correct answers','Correct answers','Final donations'][id]:['','Points when J means cooperate','Auction 6  ·  55 × 21 − 39 = 1,116','Trial 6  ·  27 × 11 − 33 = 264','Trial 7  ·  Three residents'][id]
  const x=i=>result?104+i*172:70+i*120
  const hue=i=>result?['#ff753f','#a99aff'][i]:['#ff753f','#b4a1fb','#5fd8aa'][i]
  return <svg key={step} className="storyDiagram" viewBox="0 0 380 205" role="img" aria-label={note+'. '+tiles.map(t=>t.join(', ')).join('. ')} stroke="#191919" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none">
@@ -46,7 +46,7 @@ function Scene({d,step}){
     <rect x={result?-75:-56} width={result?150:112} y="97" height="96" rx="14" fill="#fffdf7"/>
     <g stroke="none" fill="#1e1b19" textAnchor="middle">
      <text y="120" fontSize={result?18:16} fontWeight="640">{label}</text>
-     <text y="154" fontWeight="850" fontSize={result?32:id===4||id===6?23:25} fill={id===4&&!result?(value==='Gave'?'#047455':'#ad3306'):'#211d1a'}>{value}</text>
+     <text y="154" fontWeight="850" fontSize={result?32:id===4?23:id===6?21:25} fill={id===4&&!result?(value==='Gave'?'#047455':'#ad3306'):'#211d1a'}>{value}</text>
      <text y="180" fontSize={id===4&&!result?19:16} fontWeight="660" fill={id===4&&!result?(sub==='Gave'?'#047455':'#ad3306'):'#56524f'}>{sub}</text>
     </g>
    </g>
