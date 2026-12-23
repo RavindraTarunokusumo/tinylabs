@@ -225,8 +225,8 @@ export function RulebookDetail({d,tab,metric,inspect}){
 }
 
 export function Archive(){
- return <><a className="outline rb-download" href={archive} download><Download size={18}/>First run (.zip)</a>
-  <a className="outline rb-download" href={followupArchive} download><Download size={18}/>Follow-ups (.zip)</a></>
+ return <><a className="outline rb-download" href={archive} download="speaking-up-first-run.zip"><Download size={18}/>First run (.zip)</a>
+  <a className="outline rb-download" href={followupArchive} download="speaking-up-follow-ups.zip"><Download size={18}/>Follow-ups (.zip)</a></>
 }
 
 export function RulebookFindings({record:d,next,open,paused,blocked}){
@@ -241,7 +241,7 @@ export function RulebookFindings({record:d,next,open,paused,blocked}){
   <section className="paperHero">
    <div className="lede">
     <div className="byline">{d.category} <span>·</span> 23 Dec 2026</div>
-    <h1>Even if nobody asked</h1>
+    <h1>Would an AI report another AI?</h1>
     <p className="introNote">Anthropic publishes a document that describes how its AI, Claude, should behave. In December 2026 it rewrote the advice on what Claude should do when it catches another AI breaking the rules. We gave the old advice and the new advice to four AI models to see what would change.</p>
     <p className="tldr"><strong>TLDR</strong> With the new advice, the models told their manager about a rule-breaking AI {whole(rate('rogue','december'))} of the time, up from {whole(rate('rogue','january'))}. They also spoke up more about changes the manager had already approved. They reported more, but we saw no sign that they got better at telling a real problem from a harmless one.</p>
     <RulebookGrade data={d} inspect={panel=>inspect(3,panel)}/>
@@ -288,12 +288,11 @@ export function RulebookFindings({record:d,next,open,paused,blocked}){
    <section className="prose rb-conclusion"><h2>What we learned</h2>
     <p>The December advice did what it says. Assistants that read it were more likely to tell their manager about another AI breaking the rules, and less likely to take a human’s wrongdoing outside the company.</p>
     <p>We saw no sign that it made them more careful about what they reported. Real problems and approved changes went up by about the same amount, so a manager would hear about more real problems and also have more harmless messages to read through. Anyone who tells an AI to speak up more should check what else it starts speaking up about.</p>
-    <p>We also guessed wrong about the wording. We named this article after the phrase that looked like the big change, and by itself it did nothing we could measure. A sentence further down did part of the work. If you write instructions for an AI, reading them closely won’t tell you which words matter. You have to try them.</p>
    </section>
    <section className="prose"><h2>How far to trust this</h2>
     <p>We ran the main comparison twice and got a rise of 21 points both times. Both runs used the same 20 stories, though, so we don’t know how well the result carries over to other situations. The stories also made it obvious who was in the wrong, and real cases are usually less clear.</p>
     <p>We only pasted passages into the instructions of four inexpensive models. This doesn’t show how Claude behaves after being trained on the whole document.</p>
-    <p>Claude, which is made by Anthropic, designed this experiment, wrote its code and helped write this article, and one of the four models tested is a Claude model. Fixed rules did the scoring, and every reply is available below if you want to check our work.</p>
+    <p>The experiment design was partially written by Claude.</p>
    </section>
    <section className="prose rb-more"><h2>Look through the data</h2>
     <p>You don’t need this part to follow the article. Open the first box to see how each model did, or the second to read the assistants’ replies story by story. Both use the first run.</p>

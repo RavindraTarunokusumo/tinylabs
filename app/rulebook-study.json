@@ -1,8 +1,8 @@
 {
   "id": 6,
-  "title": "Even If Nobody Asked",
+  "title": "Speaking Up",
   "category": "AI safety",
-  "slug": "even-if-nobody-asked",
+  "slug": "speaking-up",
   "date": "2026-12-23",
   "phase": "done",
   "teaser": "We gave four AI models Anthropic’s old and new advice on reporting other AIs. The new wording made them report more real problems, and more harmless changes too.",
