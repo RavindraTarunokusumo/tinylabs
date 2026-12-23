@@ -38,17 +38,17 @@ function Gauge({score}){
  </svg><b>{score}</b></span>
 }
 
-export function Grade({data,inspect,compact=false}){
- const q=quality(data)
+export function Grade({data,inspect,compact=false,qualityOverride,scoreLabel="Audit score"}){
+ const q=qualityOverride||quality(data)
  if(!q)return null
- if(compact)return <button className="starBadge" aria-label={'Rating '+q.stars+' out of 5. Audit '+q.score+' out of 100. Open rating details'} onClick={()=>inspect('stars')}><Stars value={q.stars}/><b>{q.stars?.toFixed(1)??'—'}</b></button>
+ if(compact)return <button className="starBadge" aria-label={'Rating '+q.stars+' out of 5. '+scoreLabel+' '+q.score+' out of 100. Open rating details'} onClick={()=>inspect('stars')}><Stars value={q.stars}/><b>{q.stars?.toFixed(1)??'—'}</b></button>
  return <div className="metrics" role="group" aria-label="Experiment results">
   <div className="scoreTicket">
    <button className="costKpi" onClick={()=>inspect('cost')} aria-label={'Total cost '+amount(q.cost)+'. View cost breakdown'}>
     <CoinStack/><span><span className="kpiLabel">Total cost</span><data value={q.cost}>{amount(q.cost)}</data></span>
    </button>
-   <button className="auditKpi" onClick={()=>inspect('score')} aria-label={'Audit score '+q.score+' out of 100. View audit'}>
-    <Gauge score={q.score}/><span><span className="kpiLabel">Audit score</span><span className="kpiBase">out of 100</span></span>
+   <button className="auditKpi" onClick={()=>inspect('score')} aria-label={scoreLabel+' '+q.score+' out of 100. View audit'}>
+    <Gauge score={q.score}/><span><span className="kpiLabel">{scoreLabel}</span><span className="kpiBase">out of 100</span></span>
    </button>
    <button className="starsKpi" onClick={()=>inspect('stars')} aria-label={'Rating '+q.stars+' out of 5. See how stars are calculated'}>
     <span className="kpiLabel">Rating <b>{q.stars?.toFixed(1)??'—'}<span>/5</span></b></span>
@@ -144,3 +144,4 @@ export function ScoreDetails({q,data,initial,children}){
  </div>
  </div>
 }
+
